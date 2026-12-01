@@ -345,7 +345,7 @@
             margin-top: 20px;
         }
 
-        /* RESULTADO FINAL DO QUIZ */
+        /* Meu Progresso DO QUIZ */
 
         .painel-resultado {
             background: #FBF7EE;
@@ -499,6 +499,23 @@
 
     </style>
 
+<style id="textos-justificados">
+#pergunta-jogo,
+#texto-pergunta,
+.pergunta-jogo,
+.texto-pergunta,
+.texto-alternativa {
+    text-align: justify !important;
+    text-justify: inter-word;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+.texto-alternativa {
+    flex: 1;
+    min-width: 0;
+}
+</style>
 </head>
 
 <body>
@@ -539,7 +556,7 @@
                 Meu Progresso
             </a>
 
-        <a href="historia.html">Nossa Hist&#243;ria</a><a href="resultado-final.html">Resultado Final</a></nav>
+        <a href="historia.html">Nossa Hist&#243;ria</a></nav>
 
     </header>
 
@@ -1689,7 +1706,7 @@
 
             resultadoJogo.className = "";
 
-            botaoProxima.hidden = true;
+            botaoProxima.hidden = true; botaoProxima.style.setProperty("display", "none", "important");
 
             atualizarPlacar();
 
@@ -1864,7 +1881,7 @@
 
                 : "Próxima pergunta →";
 
-            botaoProxima.hidden = false;
+            botaoProxima.hidden = false; botaoProxima.disabled = false; botaoProxima.style.setProperty("display", "inline-flex", "important"); botaoProxima.style.setProperty("visibility", "visible", "important"); botaoProxima.style.setProperty("opacity", "1", "important");
 
         }
 
@@ -2201,7 +2218,7 @@
 
                 }
 
-                botaoProxima.hidden = true;
+                botaoProxima.hidden = true; botaoProxima.style.setProperty("display", "none", "important");
 
                 indiceAtual++;
 
