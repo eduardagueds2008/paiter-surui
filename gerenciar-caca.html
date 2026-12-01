@@ -1,1 +1,447 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gerenciar caça-palavras | Jornada Paiter-Suruí</title><link rel="stylesheet" href="css/style.css"><style>main{max-width:900px;margin:25px auto;padding:16px}.card{background:#fffaf1;border:1px solid #decbb4;border-radius:12px;padding:20px;margin:14px 0}.item{padding:12px;border-bottom:1px solid #ddd}.item button{margin-left:12px}input,textarea{display:block;width:100%;padding:10px;margin:8px 0 14px;border:1px solid #bcae9c;border-radius:6px}textarea{min-height:130px}button{cursor:pointer;padding:9px 12px;border-radius:6px;border:1px solid #8a421f;background:#a54c26;color:white}#grade{display:grid;gap:3px;overflow-x:auto;max-width:100%}#grade button{padding:0;aspect-ratio:1;background:#fff;color:#252018;border:1px solid #a99b85;font-size:13px}#grade button.selecionado{background:#f6c487}#grade button.encontrada{background:#a7d6a8}.palavra{display:inline-block;margin:4px 9px 4px 0;padding:5px 8px;background:#eee4d4;border-radius:7px}.palavra.feito{background:#b4d7af;text-decoration:line-through}.aviso{padding:12px;background:#fff2c9;border-radius:8px}</style></head><body><header class="cabecalho"><div class="logo">PAITER-SURUÍ</div><nav class="menu"><a href="inicio.html">Início</a><a href="aprender.html">Aprender</a><a href="jogar.html">Quiz</a><a href="admin.html">Painel administrativo</a></nav></header><main id="area-administrativa" hidden><h1>Gerenciar caça-palavras</h1><p class="aviso">Etapa de laboratório: as atividades são salvas apenas neste navegador. Ainda não estão disponíveis para outros dispositivos.</p><section class="card"><h2>Cadastrar ou editar</h2><form id="form"><input id="id" type="hidden"><label for="titulo">Título</label><input id="titulo" required maxlength="120"><label for="palavras">Palavras, uma por linha</label><textarea id="palavras" required placeholder="TERRITORIO&#10;FLORESTA"></textarea><button type="submit">Salvar atividade</button></form><p id="status" role="status"></p></section><section class="card"><h2>Atividades cadastradas</h2><div id="cadastrados"></div></section></main><script src="js/caca-lab.js"></script><script src="js/supabase-config.js"></script><script src="js/proteger-admin.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciar Caça-palavras | Jornada Paiter-Suruí</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .area-gerenciamento {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #fffaf1;
+            border: 1px solid #dccfb8;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: #315b45;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #315b45;
+        }
+
+        input:not([type="checkbox"]),
+        textarea,
+        select {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #cbbca7;
+            border-radius: 8px;
+            background: white;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 9px;
+            background: #315b45;
+            color: white;
+            font-weight: bold;
+        }
+
+        button:hover {
+            filter: brightness(0.92);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .botao-secundario {
+            background: #a65d3c;
+        }
+
+        .botao-excluir {
+            background: #a52e35;
+        }
+
+        .botao-cancelar {
+            background: #777;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .aviso {
+            background: #e8f0e6;
+            border-left: 5px solid #315b45;
+            border-radius: 8px;
+            padding: 15px;
+            line-height: 1.6;
+        }
+
+        .orientacao {
+            background: #f5ead8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .publicacao {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: #f0eadf;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .publicacao label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .publicacao input {
+            width: 20px;
+            height: 20px;
+        }
+
+        .item {
+            background: white;
+            padding: 18px;
+            border: 1px solid #dccfb8;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .item h3 {
+            color: #632629;
+            margin-top: 0;
+        }
+
+        .indicadores {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .indicador {
+            background: #fffaf1;
+            border: 1px solid #dccfb8;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .indicador strong {
+            display: block;
+            font-size: 32px;
+            color: #315b45;
+            margin-bottom: 5px;
+        }
+
+        .selo-publicado {
+            display: inline-block;
+            background: #dceedd;
+            color: #245438;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .selo-rascunho {
+            display: inline-block;
+            background: #f8e8c9;
+            color: #805719;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        #status {
+            margin-top: 15px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .palavra {
+            display: inline-block;
+            padding: 6px 10px;
+            margin: 4px;
+            background: #eee4d4;
+            border-radius: 7px;
+        }
+
+        @media (max-width: 600px) {
+            .area-gerenciamento {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .indicadores {
+                gap: 6px;
+            }
+
+            .indicador {
+                padding: 10px 5px;
+                font-size: 12px;
+            }
+
+            .indicador strong {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="cabecalho">
+    <div class="logo">PAITER-SURUÍ</div>
+
+    <nav class="menu">
+        <a href="inicio.html">Início</a>
+        <a href="cultura.html">Cultura</a>
+        <a href="aprender.html">Lições</a>
+        <a href="jogar.html">Quiz</a>
+        <a href="admin.html">Administrador</a>
+    </nav>
+</header>
+
+<main id="area-administrativa" hidden>
+
+    <section class="apresentacao">
+        <h1>Gerenciar Caça-palavras</h1>
+
+        <p>
+            Crie atividades educativas para fortalecer
+            o conhecimento sobre o povo Paiter-Suruí.
+        </p>
+    </section>
+
+    <div class="area-gerenciamento">
+
+        <div class="aviso">
+            <strong>Armazenamento online</strong>
+
+            <p>
+                As atividades serão armazenadas no Supabase
+                após a integração. Os jogos publicados
+                poderão ser acessados pelos estudantes
+                em diferentes dispositivos.
+            </p>
+        </div>
+
+        <section class="indicadores">
+
+            <div class="indicador">
+                <strong id="total-atividades">0</strong>
+                Atividades
+            </div>
+
+            <div class="indicador">
+                <strong id="total-publicados">0</strong>
+                Publicadas
+            </div>
+
+            <div class="indicador">
+                <strong id="total-rascunhos">0</strong>
+                Rascunhos
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2 id="titulo-formulario">
+                Cadastrar nova atividade
+            </h2>
+
+            <div class="orientacao">
+                <strong>Orientações:</strong>
+
+                <ul>
+                    <li>Informe o título da atividade.</li>
+                    <li>Selecione uma lição, se desejar.</li>
+                    <li>Cadastre de 2 a 20 palavras.</li>
+                    <li>Utilize palavras de 2 a 12 letras.</li>
+                    <li>Digite uma palavra por linha.</li>
+                    <li>Não repita palavras.</li>
+                </ul>
+            </div>
+
+            <form id="form">
+
+                <input id="id" type="hidden">
+
+                <label for="titulo">
+                    Título da atividade
+                </label>
+
+                <input
+                    id="titulo"
+                    type="text"
+                    maxlength="120"
+                    placeholder="Ex.: Território Paiter-Suruí"
+                    required
+                >
+
+                <label for="licao">
+                    Vincular a uma lição (opcional)
+                </label>
+
+                <select id="licao">
+                    <option value="">
+                        Atividade geral
+                    </option>
+                </select>
+
+                <label for="palavras">
+                    Palavras do caça-palavras
+                </label>
+
+                <textarea
+                    id="palavras"
+                    required
+                    placeholder="TERRITÓRIO&#10;FLORESTA&#10;NATUREZA&#10;CULTURA&#10;ALDEIA"
+                ></textarea>
+
+                <div class="publicacao">
+
+                    <input
+                        type="checkbox"
+                        id="publicado"
+                    >
+
+                    <label for="publicado">
+                        Publicar atividade para os estudantes
+                    </label>
+
+                </div>
+
+                <div class="acoes">
+
+                    <button
+                        type="submit"
+                        id="botao-salvar"
+                    >
+                        Salvar atividade
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelar-edicao"
+                        class="botao-cancelar"
+                        hidden
+                    >
+                        Cancelar edição
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p
+                id="status"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Atividades cadastradas</h2>
+
+            <div id="cadastrados">
+                <p>Carregando atividades...</p>
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Atividades da versão anterior</h2>
+
+            <p>
+                Recupere as atividades armazenadas
+                anteriormente neste navegador.
+                Os registros locais não serão apagados.
+            </p>
+
+            <div id="atividades-locais"></div>
+
+            <button
+                type="button"
+                id="importar-locais"
+                class="botao-secundario"
+            >
+                Carregar atividades locais
+            </button>
+
+        </section>
+
+        <div class="acoes">
+
+            <a href="admin.html" class="botao">
+                Voltar ao painel
+            </a>
+
+            <a href="caca-palavras.html" class="botao">
+                Visualizar jogos
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>Jornada Paiter-Suruí</p>
+    <p>Conhecer, Aprender e Preservar</p>
+</footer>
+
+<script src="js/supabase-config.js"></script>
+<script src="js/proteger-admin.js"></script>
+<script src="js/caca-lab.js"></script>
+
+</body>
+</html>

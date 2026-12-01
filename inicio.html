@@ -1,64 +1,482 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Jornada Paiter-Suruí: aprenda e teste seus conhecimentos</title>
-    <meta name="description" content="Site educacional com lições e quizzes sobre a história, cultura, tradições, território e conhecimentos do povo Paiter-Suruí.">
+
+    <meta name="description"
+          content="Site educacional com lições e quizzes sobre a história, cultura, tradições, território e conhecimentos do povo Paiter-Suruí.">
+
     <meta name="theme-color" content="#315B45">
+
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23315B45'/%3E%3Cpath d='M16 26V12M16 17C11 17 9 14 9 9C14 9 16 12 16 17zM16 20C21 20 23 17 23 12C18 12 16 15 16 20z' fill='%23F0B93A' stroke='%23F0B93A' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .hero .sub {
+            text-align: center;
+            margin: 0 auto 18px;
+            max-width: 100%;
+        }
+
+        .pilares {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .pilar {
+            border-top: 5px solid #315B45;
+        }
+
+        .pilar:nth-child(1) {
+            border-top-color: #642D32;
+        }
+
+        .pilar:nth-child(2) {
+            border-top-color: #315B45;
+        }
+
+        .pilar:nth-child(3) {
+            border-top-color: #B86C4A;
+        }
+
+        .pilar:nth-child(4) {
+            border-top-color: #F0B93A;
+        }
+
+        .pilar:nth-child(5) {
+            border-top-color: #315B45;
+        }
+
+        .pilar:nth-child(6) {
+            border-top-color: #642D32;
+        }
+
+        .pilar h3 {
+            color: #315B45;
+        }
+
+        .pilar .icone {
+            font-size: 34px;
+        }
+
+        .pilar-destaque {
+            background: #315B45;
+            color: #FFFFFF;
+        }
+
+        .pilar-destaque h3,
+        .pilar-destaque p {
+            color: #FFFFFF;
+        }
+
+        .etapas-jornada {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .caminho-jornada {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .passo-jornada {
+            padding: 12px 18px;
+            border: 1px solid #DCCFB8;
+            border-radius: 12px;
+            background: #FBF7EE;
+            color: #315B45;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .passo-jornada:hover {
+            background: #315B45;
+            color: #FFFFFF;
+        }
+
+        .seta-jornada {
+            color: #B86C4A;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .passo-futuro {
+            opacity: .7;
+        }
+
+        @media (max-width: 850px) {
+
+            .pilares {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .pilares {
+                grid-template-columns: 1fr;
+            }
+
+            .caminho-jornada {
+                flex-direction: column;
+            }
+
+            .passo-jornada {
+                width: 100%;
+                text-align: center;
+            }
+
+            .seta-jornada {
+                transform: rotate(90deg);
+            }
+
+        }
+
+    </style>
+
 </head>
+
 <body>
-<header class="cabecalho">
-    <div class="logo">PAITER-SURUÍ</div>
-    <nav class="menu">
-        <a href="inicio.html" class="ativo">Início</a>
-        <a href="aprender.html">Aprender</a>
-        <a href="jogar.html">Jogar</a>
-        <a href="progresso.html">Meu Progresso</a>
-    </nav>
-</header>
-<main>
-    <section class="hero">
-        <h1>Jornada Paiter-Suruí</h1>
-        <p class="sub">Conhecer, Aprender e Preservar</p>
-        <p>Um espaço educativo para valorizar, divulgar e contribuir com a preservação da história, da cultura, das tradições e dos conhecimentos do povo indígena Paiter-Suruí.</p>
-        <a href="aprender.html" class="botao-inicio">Começar a aprender</a>
-    </section>
 
-    <section class="secao">
-        <div class="cartao-texto">
-            <h2>Bem-vindo ao nosso espaço educativo</h2>
-            <p>Por meio de lições, imagens, vídeos e jogos interativos, buscamos aproximar a educação e a tecnologia dos saberes dos povos originários.</p>
-            <p>Explore os conteúdos, conheça a cultura Paiter-Suruí e teste seus conhecimentos de forma interativa.</p>
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            PAITER-SURUÍ
         </div>
-    </section>
 
-    <section class="secao">
-        <h2 class="titulo-secao">Escolha uma opção</h2>
-        <div class="linha-titulo"></div>
-    </section>
-    <div class="pilares">
-        <a class="pilar" href="aprender.html"><span class="icone">📖</span><h3>Aprender</h3><p>Lições sobre história, cultura, território e natureza.</p></a>
-        <a class="pilar" href="jogar.html"><span class="icone">🎯</span><h3>Jogar</h3><p>Quiz para testar o que você descobriu.</p></a>
-        <a class="pilar" href="progresso.html"><span class="icone">🌱</span><h3>Meu Progresso</h3><p>Acompanhe seus acertos e partidas.</p></a>
-        <a class="pilar" href="caca-palavras.html"><span class="icone">🔤</span><h3>Caça-palavras</h3><p>Encontre palavras relacionadas às lições.</p></a>
-    </div>
+        <nav class="menu">
 
-    <section class="autores">
-        <h2>Autores do Projeto</h2>
-        <ul>
-            <li>Mª Eduarda Guedes</li>
-            <li>Fernanda Kauanny Guedes</li>
-            <li>Evellyn Crristine Cardoso</li>
-            <li>Lucas Moreira dos Santos</li>
-            <li>João Vitor Nazaré</li>
-            <li>Williana Thais de Souza</li>
-        </ul>
-        <p>Projeto Educacional Paiter-Suruí</p>
-    </section>
-</main>
-<footer><p>Projeto Educativo Paiter-Suruí · Grupo de Experiência Aplicada</p></footer>
+            <a href="inicio.html"
+               class="ativo"
+               aria-current="page">
+                Início
+            </a>
+
+            <a href="cultura.html">
+                Cultura
+            </a>
+
+            <a href="aprender.html">
+                Lições
+            </a>
+
+            <a href="jogar.html">
+                Jogar
+            </a>
+
+            <a href="progresso.html">
+                Meu Progresso
+            </a>
+
+        <a href="historia.html">Nossa Hist&#243;ria</a><a href="resultado-final.html">Resultado Final</a></nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- BANNER PRINCIPAL -->
+
+        <section class="hero">
+
+            <h1>Jornada Paiter-Suruí</h1>
+
+            <p class="sub">
+                Conhecer, Aprender e Preservar
+            </p>
+
+            <p>
+                Um espaço educativo para valorizar,
+                divulgar e contribuir com a preservação
+                da história, da cultura, das tradições
+                e dos conhecimentos do povo indígena
+                Paiter-Suruí.
+            </p>
+
+            <a href="cultura.html"
+               class="botao-inicio">
+
+                Começar a aprender
+
+            </a>
+
+        </section>
+
+
+        <!-- APRESENTAÇÃO DO PROJETO -->
+
+        <section class="secao">
+
+            <div class="cartao-texto">
+
+                <h2>
+                    Bem-vindo ao nosso espaço educativo
+                </h2>
+
+                <p>
+                    Por meio de lições, imagens, vídeos
+                    e jogos interativos, buscamos
+                    aproximar a educação e a tecnologia
+                    dos saberes dos povos originários.
+                </p>
+
+                <p>
+                    Explore os conteúdos, conheça
+                    a cultura Paiter-Suruí e teste
+                    seus conhecimentos de forma
+                    interativa.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OPÇÕES DO SITE -->
+
+        <section class="secao">
+
+            <h2 class="titulo-secao">
+                Escolha uma opção
+            </h2>
+
+            <div class="linha-titulo"></div>
+
+        </section>
+
+
+        <div class="pilares">
+
+
+            <!-- CULTURA -->
+
+            <a class="pilar pilar-destaque"
+               href="cultura.html">
+
+                <span class="icone">🌿</span>
+
+                <h3>Cultura</h3>
+
+                <p>
+                    Conheça a língua, os costumes,
+                    as tradições e os saberes
+                    do povo Paiter-Suruí.
+                </p>
+
+            </a>
+
+
+            <!-- LIÇÕES -->
+
+            <a class="pilar"
+               href="aprender.html">
+
+                <span class="icone">📖</span>
+
+                <h3>Lições</h3>
+
+                <p>
+                    Aprenda sobre história,
+                    cultura, território e natureza.
+                </p>
+
+            </a>
+
+
+            <!-- QUIZ -->
+
+            <a class="pilar"
+               href="jogar.html">
+
+                <span class="icone">🎯</span>
+
+                <h3>Quiz</h3>
+
+                <p>
+                    Escolha uma lição e teste
+                    seus conhecimentos.
+                </p>
+
+            </a>
+
+
+            <!-- CAÇA-PALAVRAS -->
+
+            <a class="pilar"
+               href="caca-palavras.html">
+
+                <span class="icone">🔤</span>
+
+                <h3>Caça-palavras</h3>
+
+                <p>
+                    Encontre palavras relacionadas
+                    aos conteúdos educativos.
+                </p>
+
+            </a>
+
+
+            <!-- MEU PROGRESSO -->
+
+            <a class="pilar"
+               href="progresso.html">
+
+                <span class="icone">📊</span>
+
+                <h3>Meu Progresso</h3>
+
+                <p>
+                    Acompanhe seus acertos
+                    e suas partidas.
+                </p>
+
+            </a>
+
+
+            <!-- NOSSA HISTÓRIA -->
+
+            <div class="pilar">
+
+                <span class="icone">📜</span>
+
+                <h3>Nossa história</h3>
+
+                <p>
+                    Conheça os acontecimentos
+                    históricos do povo Paiter-Suruí.
+                </p>
+
+                <small>Em desenvolvimento</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- CAMINHO DA APRENDIZAGEM -->
+
+        <section class="etapas-jornada">
+
+            <h2 class="titulo-secao">
+                Sua jornada de aprendizagem
+            </h2>
+
+            <div class="linha-titulo"></div>
+
+            <div class="caminho-jornada">
+
+                <a href="cultura.html"
+                   class="passo-jornada">
+                    1. Cultura
+                </a>
+
+                <span class="seta-jornada">→</span>
+
+                <a href="aprender.html"
+                   class="passo-jornada">
+                    2. Lições
+                </a>
+
+                <span class="seta-jornada">→</span>
+
+                <a href="jogar.html"
+                   class="passo-jornada">
+                    3. Quiz
+                </a>
+
+                <span class="seta-jornada">→</span>
+
+                <a href="caca-palavras.html"
+                   class="passo-jornada">
+                    4. Caça-palavras
+                </a>
+
+                <span class="seta-jornada">→</span>
+
+                <span class="passo-jornada passo-futuro">
+                    5. Nossa história
+                </span>
+
+                <span class="seta-jornada">→</span>
+
+                <span class="passo-jornada passo-futuro">
+                    6. Resultado final
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- AUTORES DO PROJETO -->
+
+        <section class="autores">
+
+            <h2>Autores do Projeto</h2>
+
+            <ul>
+
+                <li>Mª Eduarda Guedes</li>
+
+                <li>Fernanda Kauanny Guedes</li>
+
+                <li>Evellyn Crristine Cardoso</li>
+
+                <li>Lucas Moreira dos Santos</li>
+
+                <li>João Vitor Nazaré</li>
+
+                <li>Williana Thais de Souza</li>
+
+            </ul>
+
+            <p>
+                Projeto Educacional Paiter-Suruí
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>
+            Projeto Educativo Paiter-Suruí ·
+            Grupo de Experiência Aplicada
+        </p>
+
+        <p>
+            Conhecer, Aprender e Preservar
+        </p>
+
+    </footer>
+
 </body>
+
 </html>

@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossa História | Jornada Paiter-Suruí</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+[hidden]{display:none!important}
+.linha-tempo{max-width:950px;margin:35px auto;padding:20px}
+.evento{background:#fffaf1;border:1px solid #dccfb8;border-left:6px solid #315b45;border-radius:12px;padding:24px;margin:20px 0}
+.evento h2{color:#632629}
+.periodo{display:inline-block;background:#315b45;color:white;padding:8px 16px;border-radius:20px;font-weight:bold}
+.evento p{white-space:pre-wrap;line-height:1.7}
+.evento img{max-width:100%;max-height:400px;border-radius:12px;object-fit:contain}
+.acoes{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin:30px 0}
+.acoes a{background:#315b45;color:white;padding:14px 24px;border-radius:10px;text-decoration:none;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header class="cabecalho">
+<div class="logo">PAITER-SURUÍ</div>
+<nav class="menu">
+<a href="inicio.html">Início</a>
+<a href="cultura.html">Cultura</a>
+<a href="aprender.html">Lições</a>
+<a href="jogar.html">Quiz</a>
+<a href="caca-palavras.html">Caça-palavras</a>
+<a href="historia.html" class="ativo">Nossa História</a>
+<a href="progresso.html">Meu Progresso</a>
+</nav>
+</header>
+
+<main>
+
+<section class="apresentacao">
+<h1>Nossa História</h1>
+<p>Conheça os acontecimentos e a trajetória do povo Paiter-Suruí.</p>
+</section>
+
+<section class="linha-tempo">
+
+<h2>Linha do tempo</h2>
+
+<p>Conhecer a história é uma forma de valorizar a memória, a identidade e os direitos dos povos indígenas.</p>
+
+<div id="eventos" aria-live="polite">
+<p>Carregando acontecimentos...</p>
+</div>
+
+<div class="acoes">
+<a href="caca-palavras.html">Voltar ao caça-palavras</a>
+<a href="resultado-final.html">Ver resultado final</a>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<p>Jornada Paiter-Suruí</p>
+<p>Conhecer, Aprender e Preservar</p>
+</footer>
+
+<script src="js/supabase-config.js"></script>
+
+<script>
+"use strict";
+
+async function carregarHistoria(){
+
+    const area = document.getElementById("eventos");
+
+    try {
+
+        const resposta = await fetch(
+            SUPABASE_URL +
+            "/rest/v1/linha_tempo?select=*&publicado=eq.true&order=ordem.asc,created_at.asc",
+            {
+                headers:{
+                    apikey: SUPABASE_PUBLISHABLE_KEY
+                }
+            }
+        );
+
+        if(!resposta.ok){
+            throw new Error("Falha na consulta.");
+        }
+
+        const eventos = await resposta.json();
+
+        area.replaceChildren();
+
+        if(!eventos.length){
+            area.textContent =
+                "Nenhum acontecimento publicado no momento.";
+            return;
+        }
+
+        eventos.forEach(evento => {
+
+            const card = document.createElement("article");
+            card.className = "evento";
+
+            const periodo = document.createElement("span");
+            periodo.className = "periodo";
+            periodo.textContent = evento.periodo;
+
+            const titulo = document.createElement("h2");
+            titulo.textContent = evento.titulo;
+
+            const descricao = document.createElement("p");
+            descricao.textContent = evento.descricao;
+
+            card.append(periodo,titulo,descricao);
+
+            if(evento.imagem_url){
+
+                try{
+
+                    const url = new URL(evento.imagem_url);
+
+                    if(url.protocol === "https:"){
+
+                        const imagem = document.createElement("img");
+                        imagem.src = url.href;
+                        imagem.alt = evento.titulo;
+                        imagem.loading = "lazy";
+
+                        card.appendChild(imagem);
+
+                    }
+
+                }catch{}
+
+            }
+
+            area.appendChild(card);
+
+        });
+
+    }catch(erro){
+
+        area.textContent =
+            "Não foi possível carregar a linha do tempo.";
+
+        const botao = document.createElement("button");
+        botao.textContent = "Tentar novamente";
+        botao.onclick = carregarHistoria;
+        area.appendChild(botao);
+
+    }
+
+}
+
+carregarHistoria();
+
+</script>
+
+</body>
+</html>

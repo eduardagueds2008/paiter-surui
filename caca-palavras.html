@@ -1,1 +1,471 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caça-palavras | Jornada Paiter-Suruí</title><link rel="stylesheet" href="css/style.css"><style>main{max-width:900px;margin:25px auto;padding:16px}.card{background:#fffaf1;border:1px solid #decbb4;border-radius:12px;padding:20px;margin:14px 0}.item{padding:12px;border-bottom:1px solid #ddd}.item button{margin-left:12px}input,textarea{display:block;width:100%;padding:10px;margin:8px 0 14px;border:1px solid #bcae9c;border-radius:6px}textarea{min-height:130px}button{cursor:pointer;padding:9px 12px;border-radius:6px;border:1px solid #8a421f;background:#a54c26;color:white}#grade{display:grid;gap:3px;overflow-x:auto;max-width:100%}#grade button{padding:0;aspect-ratio:1;background:#fff;color:#252018;border:1px solid #a99b85;font-size:13px}#grade button.selecionado{background:#f6c487}#grade button.encontrada{background:#a7d6a8}.palavra{display:inline-block;margin:4px 9px 4px 0;padding:5px 8px;background:#eee4d4;border-radius:7px}.palavra.feito{background:#b4d7af;text-decoration:line-through}.aviso{padding:12px;background:#fff2c9;border-radius:8px}</style></head><body><header class="cabecalho"><div class="logo">PAITER-SURUÍ</div><nav class="menu"><a href="inicio.html">Início</a><a href="aprender.html">Aprender</a><a href="jogar.html">Quiz</a></nav></header><main ><h1>Caça-palavras</h1><p class="aviso">Atividades de teste disponíveis apenas neste navegador. O compartilhamento com todos os alunos dependerá da integração com o Supabase.</p><section class="card"><h2>Atividades disponíveis</h2><div id="lista"></div></section><section class="card" id="jogo" hidden><h2 id="titulo-jogo"></h2><p>Encontre as palavras selecionando a primeira e a última letra.</p><div id="palavras-jogo"></div><div id="grade"></div><p id="mensagem" role="status"></p></section></main><script src="js/caca-lab.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Caça-palavras | Jornada Paiter-Suruí</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .area-caca {
+            max-width: 1050px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #fffaf1;
+            border: 1px solid #dccfb8;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.05);
+        }
+
+        .card h2 {
+            color: #315b45;
+        }
+
+        .item {
+            background: white;
+            border: 1px solid #dccfb8;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .item h3 {
+            color: #632629;
+            margin-top: 0;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 18px;
+            background: #315b45;
+            color: white;
+            font-weight: bold;
+        }
+
+        button:hover {
+            filter: brightness(.93);
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .orientacao {
+            background: #f4ead8;
+            border-left: 5px solid #a65d3c;
+            padding: 16px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .placar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .indicador {
+            background: #e9efe5;
+            border: 1px solid #c7d5c1;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .indicador strong {
+            display: block;
+            font-size: 30px;
+            color: #315b45;
+            margin-bottom: 6px;
+        }
+
+        .trilho {
+            height: 14px;
+            background: #ded8ca;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 18px 0;
+        }
+
+        #barra-caca {
+            display: block;
+            width: 0%;
+            height: 100%;
+            background: #315b45;
+            transition: width .3s ease;
+        }
+
+        .area-grade {
+            width: 100%;
+            overflow-x: auto;
+            padding: 12px 0;
+        }
+
+        #grade {
+            display: grid;
+            gap: 4px;
+            width: max-content;
+            margin: 0 auto;
+            user-select: none;
+        }
+
+        #grade button {
+            padding: 0;
+            aspect-ratio: 1;
+            background: white;
+            color: #29241e;
+            border: 1px solid #b9ad98;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            touch-action: manipulation;
+        }
+
+        #grade button:hover {
+            background: #f2e2c7;
+        }
+
+        #grade button.selecionado {
+            background: #f6c487;
+            color: #632629;
+            border-color: #a65d3c;
+        }
+
+        #grade button.encontrada {
+            background: #315b45;
+            color: white;
+            border-color: #315b45;
+        }
+
+        #palavras-jogo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .palavra {
+            background: #eee4d4;
+            color: #45372b;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .palavra.feito {
+            background: #315b45;
+            color: white;
+            text-decoration: line-through;
+        }
+
+        #mensagem {
+            text-align: center;
+            font-weight: bold;
+            color: #315b45;
+            min-height: 25px;
+            margin: 20px 0;
+        }
+
+        .acoes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .botao-secundario {
+            background: #a65d3c;
+        }
+
+        .resultado {
+            background: #e7f0e4;
+            border: 2px solid #315b45;
+            border-radius: 16px;
+            text-align: center;
+            padding: 30px;
+            margin-top: 25px;
+        }
+
+        .resultado h2 {
+            color: #315b45;
+        }
+
+        #resultado-palavras {
+            font-size: 40px;
+            font-weight: bold;
+            color: #315b45;
+        }
+
+        @media (max-width: 600px) {
+            .area-caca {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .placar {
+                gap: 6px;
+            }
+
+            .indicador {
+                padding: 12px 5px;
+                font-size: 12px;
+            }
+
+            .indicador strong {
+                font-size: 24px;
+            }
+
+            #grade {
+                gap: 2px;
+            }
+
+            #grade button {
+                font-size: 12px;
+            }
+
+            .palavra {
+                padding: 7px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="cabecalho">
+
+    <div class="logo">PAITER-SURUÍ</div>
+
+    <nav class="menu">
+        <a href="inicio.html">Início</a>
+        <a href="cultura.html">Cultura</a>
+        <a href="aprender.html">Lições</a>
+        <a href="jogar.html">Quiz</a>
+        <a href="caca-palavras.html"
+           class="ativo"
+           aria-current="page">
+            Caça-palavras
+        </a>
+        <a href="progresso.html">Meu Progresso</a>
+    <a href="resultado-final.html">Resultado Final</a></nav>
+
+</header>
+
+<main>
+
+    <section class="apresentacao">
+
+        <h1>Caça-palavras</h1>
+
+        <p>
+            Encontre as palavras e amplie seus conhecimentos
+            sobre o povo Paiter-Suruí.
+        </p>
+
+    </section>
+
+    <div class="area-caca">
+
+        <section class="card">
+
+            <h2>Como jogar?</h2>
+
+            <div class="orientacao">
+
+                <p>
+                    1. Escolha uma atividade disponível.
+                </p>
+
+                <p>
+                    2. Observe as palavras que deverá encontrar.
+                </p>
+
+                <p>
+                    3. Clique na primeira e na última letra
+                    da palavra encontrada.
+                </p>
+
+                <p>
+                    4. As palavras podem estar na horizontal,
+                    vertical ou diagonal.
+                </p>
+
+                <p>
+                    5. Encontre todas as palavras para
+                    completar o desafio.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Atividades disponíveis</h2>
+
+            <div id="lista">
+                <p>Carregando atividades...</p>
+            </div>
+
+        </section>
+
+        <section class="card" id="jogo" hidden>
+
+            <h2 id="titulo-jogo"></h2>
+
+            <div class="placar">
+
+                <div class="indicador">
+                    <strong id="total-palavras">0</strong>
+                    Total de palavras
+                </div>
+
+                <div class="indicador">
+                    <strong id="palavras-encontradas">0</strong>
+                    Encontradas
+                </div>
+
+                <div class="indicador">
+                    <strong id="palavras-restantes">0</strong>
+                    Restantes
+                </div>
+
+            </div>
+
+            <div class="trilho"
+                 id="progresso-caca"
+                 role="progressbar"
+                 aria-label="Progresso do caça-palavras"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+
+                <span id="barra-caca"></span>
+
+            </div>
+
+            <h3 style="text-align:center">
+                Palavras para encontrar
+            </h3>
+
+            <div id="palavras-jogo"></div>
+
+            <div class="area-grade">
+
+                <div id="grade"
+                     aria-label="Grade do caça-palavras">
+                </div>
+
+            </div>
+
+            <p id="mensagem"
+               role="status"
+               aria-live="polite">
+            </p>
+
+            <div class="acoes">
+
+                <button type="button"
+                        id="reiniciar-jogo"
+                        class="botao-secundario">
+                    Reiniciar jogo
+                </button>
+
+                <button type="button"
+                        id="finalizar-jogo">
+                    Finalizar atividade
+                </button>
+
+            </div>
+
+            <section class="resultado"
+                     id="resultado-caca"
+                     hidden>
+
+                <h2>Resultado do desafio</h2>
+
+                <div id="resultado-palavras">0/0</div>
+
+                <p id="resultado-mensagem"></p>
+
+                <div class="acoes">
+
+                    <button type="button"
+                            id="jogar-novamente">
+                        Jogar novamente
+                    </button>
+
+                    <a href="progresso.html"
+                       class="botao">
+                        Meu Progresso
+                    </a>
+
+                    <a href="historia.html"
+                       id="continuar-historia"
+                       class="botao">
+                        Continuar para Nossa História
+                    </a>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <div class="acoes">
+
+            <a href="jogar.html" class="botao">
+                Voltar ao Quiz
+            </a>
+
+            <a href="inicio.html" class="botao">
+                Voltar ao Início
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <p>Jornada Paiter-Suruí</p>
+
+    <p>Conhecer, Aprender e Preservar</p>
+
+</footer>
+
+<script src="js/supabase-config.js"></script>
+<script src="js/caca-lab.js"></script>
+
+</body>
+</html>

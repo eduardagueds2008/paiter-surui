@@ -2,86 +2,619 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Administrador | Paiter-Suruí</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Administrador | Jornada Paiter-Suruí</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+*{box-sizing:border-box}
+
+[hidden]{display:none!important}
+
+.area-admin{
+    max-width:1150px;
+    margin:30px auto;
+    padding:20px;
+}
+
+.abas-admin{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.aba-admin{
+    background:#eee4d4;
+    color:#632629;
+    border:1px solid #dccfb8;
+    padding:14px 20px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.aba-admin.ativa{
+    background:#315b45;
+    color:white;
+}
+
+.painel-aba{
+    background:#fffaf1;
+    border:1px solid #dccfb8;
+    border-radius:18px;
+    padding:30px;
+}
+
+.painel-aba h2{
+    color:#632629;
+}
+
+.grade-admin{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    margin-top:25px;
+}
+
+.cartao-admin{
+    background:white;
+    border:1px solid #dccfb8;
+    border-radius:14px;
+    padding:25px;
+}
+
+.cartao-admin h3{
+    color:#315b45;
+    margin-top:0;
+}
+
+.cartao-admin p{
+    line-height:1.6;
+}
+
+.botao-painel{
+    display:inline-block;
+    background:#315b45;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    padding:13px 20px;
+    border-radius:9px;
+    margin-top:10px;
+}
+
+.botao-painel:hover{
+    background:#244534;
+}
+
+.secundario{
+    background:#a65d3c;
+}
+
+.aviso{
+    background:#f4ead8;
+    border-left:5px solid #a65d3c;
+    padding:18px;
+    border-radius:8px;
+    line-height:1.6;
+    margin:20px 0;
+}
+
+@media(max-width:650px){
+
+    .grade-admin{
+        grid-template-columns:1fr;
+    }
+
+    .area-admin{
+        padding:12px;
+    }
+
+    .painel-aba{
+        padding:18px;
+    }
+
+    .aba-admin{
+        padding:10px 14px;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
 
-    <header class="cabecalho">
-    <div class="logo">PAITER-SURUÍ</div>
-    <nav class="menu">
-        <a href="inicio.html">Início</a>
-        <a href="aprender.html">Aprender</a>
-        <a href="jogar.html">Jogar</a>
-        <a href="progresso.html">Meu Progresso</a>
-    </nav>
+<header class="cabecalho">
+
+<div class="logo">PAITER-SURUÍ</div>
+
+<nav class="menu">
+
+<a href="inicio.html">Início</a>
+<a href="cultura.html">Cultura</a>
+<a href="aprender.html">Lições</a>
+<a href="jogar.html">Quiz</a>
+<a href="login.html">Login</a>
+
+</nav>
+
 </header>
 
-    <main class="painel-admin" id="area-administrativa" hidden>
+<main id="area-administrativa" hidden>
 
-        <h1>Painel do Administrador</h1>
+<section class="apresentacao">
 
-        <p>
-            Gerencie os conteúdos educativos
-            do site Paiter-Suruí.
-        </p>
+<h1>Painel Administrativo</h1>
 
-        <section class="admin-opcoes">
+<p>
+Gerencie os conteúdos e as atividades
+da Jornada Paiter-Suruí.
+</p>
 
-            <div class="admin-card">
-                <h2>Gerenciar Lições</h2>
-                <p>Adicionar e editar conteúdos educativos.</p>
+</section>
 
-<a href="gerenciar-licoes.html" class="botao-admin">
-    Gerenciar
+<div class="area-admin">
+
+<nav class="abas-admin"
+     aria-label="Seções administrativas">
+
+<button type="button"
+        class="aba-admin ativa"
+        data-aba="quiz"
+        aria-pressed="true">
+Quiz
+</button>
+
+<button type="button"
+        class="aba-admin"
+        data-aba="caca"
+        aria-pressed="false">
+Caça-palavras
+</button>
+
+<button type="button"
+        class="aba-admin"
+        data-aba="historia"
+        aria-pressed="false">
+Linha do tempo
+</button>
+
+<button type="button"
+        class="aba-admin"
+        data-aba="licoes"
+        aria-pressed="false">
+Lições
+</button>
+
+<button type="button"
+        class="aba-admin"
+        data-aba="cultura"
+        aria-pressed="false">
+Cultura
+</button>
+
+<button type="button"
+        class="aba-admin"
+        data-aba="publicar"
+        aria-pressed="false">
+Publicar
+</button>
+
+</nav>
+
+<!-- QUIZ -->
+
+<section class="painel-aba" id="painel-quiz">
+
+<h2>Gerenciamento do Quiz</h2>
+
+<p>Organize as perguntas e respostas educativas.</p>
+
+<div class="grade-admin">
+
+<article class="cartao-admin">
+
+<h3>Gerenciar perguntas</h3>
+
+<p>
+Cadastre, edite e exclua perguntas.
+Organize as questões por lição.
+</p>
+
+<a href="gerenciar-quiz.html"
+   class="botao-painel">
+Gerenciar Quiz
 </a>
-            </div>
 
-            <div class="admin-card">
-                <h2>Gerenciar Quiz</h2>
-                <p>Cadastrar perguntas e respostas.</p>
-                <a href="gerenciar-quiz.html" class="botao-admin">
-                    Gerenciar
-                </a>
-            </div>
+</article>
 
-            <div class="admin-card">
-                <h2>Imagens e Vídeos</h2>
-                <p>Organizar materiais autorizados.</p>
+<article class="cartao-admin">
 
+<h3>Visualizar Quiz</h3>
 
-<a href="gerenciar-midias.html" class="botao-admin">
-    Gerenciar
+<p>Confira o funcionamento do jogo para os estudantes.</p>
+
+<a href="jogar.html"
+   class="botao-painel secundario">
+Visualizar Quiz
 </a>
 
-            </div>
+</article>
 
-            <div class="admin-card">
-                <h2>Gerenciar Caça-palavras</h2>
-                <p>Cadastrar e editar atividades de caça-palavras. Nesta versão, os dados ficam neste navegador.</p>
-                <a href="gerenciar-caca.html" class="botao-admin">Gerenciar</a>
-            </div>
+</div>
 
-            <div class="admin-card">
-                <h2>Resultados</h2>
-                <p>Consultar resultados dos estudantes.</p>
-                <a href="resultados-lab.html" class="botao-admin">Visualizar resultados locais</a>
-            </div>
+</section>
 
-        </section>
+<!-- CAÇA-PALAVRAS -->
 
-    </main>
+<section class="painel-aba"
+         id="painel-caca"
+         hidden>
 
-    <footer>
-        <p>Projeto Educativo Paiter-Suruí</p>
-    </footer>
+<h2>Gerenciamento do Caça-palavras</h2>
+
+<p>
+Crie desafios educativos armazenados no Supabase.
+</p>
+
+<div class="grade-admin">
+
+<article class="cartao-admin">
+
+<h3>Cadastrar atividades</h3>
+
+<p>
+Cadastre palavras, edite atividades,
+publique ou despublique jogos.
+</p>
+
+<a href="gerenciar-caca.html"
+   class="botao-painel">
+Gerenciar Caça-palavras
+</a>
+
+</article>
+
+<article class="cartao-admin">
+
+<h3>Visualizar jogos</h3>
+
+<p>
+Confira as atividades publicadas
+para os estudantes.
+</p>
+
+<a href="caca-palavras.html"
+   class="botao-painel secundario">
+Visualizar Caça-palavras
+</a>
+
+</article>
+
+</div>
+
+</section>
+
+<!-- HISTÓRIA -->
+
+<section class="painel-aba"
+         id="painel-historia"
+         hidden>
+
+<h2>Linha do Tempo</h2>
+
+<p>
+Organize os acontecimentos históricos
+do povo Paiter-Suruí.
+</p>
+
+<div class="grade-admin">
+
+<article class="cartao-admin">
+
+<h3>Gerenciar acontecimentos</h3>
+
+<p>
+Cadastre períodos, títulos, descrições
+e imagens autorizadas.
+</p>
+
+<a href="gerenciar-historia.html"
+   class="botao-painel">
+Gerenciar História
+</a>
+
+</article>
+
+<article class="cartao-admin">
+
+<h3>Visualizar linha do tempo</h3>
+
+<p>
+Confira os acontecimentos publicados.
+</p>
+
+<a href="historia.html"
+   class="botao-painel secundario">
+Visualizar História
+</a>
+
+</article>
+
+</div>
+
+</section>
+
+<!-- LIÇÕES -->
+
+<section class="painel-aba"
+         id="painel-licoes"
+         hidden>
+
+<h2>Gerenciamento das Lições</h2>
+
+<div class="grade-admin">
+
+<article class="cartao-admin">
+
+<h3>Conteúdos educativos</h3>
+
+<p>
+Cadastre e organize as lições
+disponíveis no site.
+</p>
+
+<a href="gerenciar-licoes.html"
+   class="botao-painel">
+Gerenciar Lições
+</a>
+
+</article>
+
+<article class="cartao-admin">
+
+<h3>Imagens e vídeos</h3>
+
+<p>
+Consulte os materiais educativos
+vinculados às lições e ao Quiz.
+</p>
+
+<a href="gerenciar-midias.html"
+   class="botao-painel">
+Gerenciar Mídias
+</a>
+
+</article>
+
+<article class="cartao-admin">
+
+<h3>Visualizar lições</h3>
+
+<p>
+Confira a página de aprendizagem
+dos estudantes.
+</p>
+
+<a href="aprender.html"
+   class="botao-painel secundario">
+Visualizar Lições
+</a>
+
+</article>
+
+</div>
+
+</section>
+
+<!-- CULTURA -->
+
+<section class="painel-aba"
+         id="painel-cultura"
+         hidden>
+
+<h2>Cultura e Tradições</h2>
+
+<div class="grade-admin">
+
+<article class="cartao-admin">
+
+<h3>Página cultural</h3>
+
+<p>
+Conheça os conteúdos culturais
+disponíveis para os estudantes.
+</p>
+
+<a href="cultura.html"
+   class="botao-painel">
+Visualizar Cultura
+</a>
+
+</article>
+
+<article class="cartao-admin">
+
+<h3>Lições sobre cultura</h3>
+
+<p>
+Cadastre conteúdos adicionais
+no tema Cultura e Tradições.
+</p>
+
+<a href="gerenciar-licoes.html"
+   class="botao-painel">
+Gerenciar Conteúdos
+</a>
+
+</article>
+
+</div>
+
+<div class="aviso">
+
+Os cartões da página Cultura são conteúdos fixos.
+Sua alteração ainda é realizada no arquivo cultura.html.
+
+</div>
+
+</section>
+
+<!-- PUBLICAÇÃO -->
+
+<section class="painel-aba"
+         id="painel-publicar"
+         hidden>
+
+<h2>Publicação e acompanhamento</h2>
+
+<div class="aviso">
+
+As atividades publicadas no Supabase
+ficam disponíveis para os estudantes.
+
+As alterações nos arquivos HTML,
+CSS e JavaScript precisam ser
+publicadas no GitHub Pages.
+
+</div>
+
+<div class="grade-admin">
+
+<article class="cartao-admin">
+
+<h3>Visualizar site</h3>
+
+<p>
+Acesse a página inicial da jornada.
+</p>
+
+<a href="inicio.html"
+   class="botao-painel">
+Visualizar Site
+</a>
+
+</article>
+
+<article class="cartao-admin">
+
+<h3>Resultado final</h3>
+
+<p>
+Visualize os últimos resultados
+do Quiz e do Caça-palavras
+neste navegador.
+</p>
+
+<a href="resultado-final.html"
+   class="botao-painel">
+Visualizar Resultado
+</a>
+
+</article>
+
+<article class="cartao-admin">
+
+<h3>Meu Progresso</h3>
+
+<p>
+Consulte o histórico de aprendizagem
+disponível neste navegador.
+</p>
+
+<a href="progresso.html"
+   class="botao-painel">
+Visualizar Progresso
+</a>
+
+</article>
+
+<article class="cartao-admin">
+
+<h3>GitHub</h3>
+
+<p>
+Acesse o repositório para publicar
+as atualizações do site.
+</p>
+
+<a href="https://github.com/eduardagueds2008/paiter-surui"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="botao-painel secundario">
+Abrir GitHub
+</a>
+
+</article>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+<footer>
+
+<p>Jornada Paiter-Suruí</p>
+
+<p>Conhecer, Aprender e Preservar</p>
+
+</footer>
 
 <script src="js/supabase-config.js"></script>
 <script src="js/proteger-admin.js"></script>
+
+<script>
+
+"use strict";
+
+const abas = document.querySelectorAll(".aba-admin");
+
+const paineis = document.querySelectorAll(".painel-aba");
+
+function abrirAba(nome){
+
+    abas.forEach(aba=>{
+
+        const ativa = aba.dataset.aba === nome;
+
+        aba.classList.toggle("ativa",ativa);
+
+        aba.setAttribute("aria-pressed",String(ativa));
+
+    });
+
+    paineis.forEach(painel=>{
+
+        painel.hidden =
+            painel.id !== "painel-" + nome;
+
+    });
+
+}
+
+abas.forEach(aba=>{
+
+    aba.addEventListener("click",()=>{
+
+        abrirAba(aba.dataset.aba);
+
+    });
+
+});
+
+abrirAba("quiz");
+
+</script>
 
 </body>
 </html>

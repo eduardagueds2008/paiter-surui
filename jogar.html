@@ -1,193 +1,952 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogar | Paiter-Suruí</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <meta name="theme-color" content="#315B45">
+
+    <title>Quiz | Jornada Paiter-Suruí</title>
+
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        /* CONFIGURAÇÕES GERAIS */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        main {
+            width: 100%;
+            max-width: none;
+        }
+
+        .apresentacao {
+            text-align: center;
+        }
+
+        .apresentacao h1,
+        .apresentacao p {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .container-quiz {
+            max-width: 950px;
+            width: 100%;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* SELEÇÃO DO QUIZ */
+
+        .painel-selecao {
+            background: #FBF7EE;
+            border: 1px solid #DCCFB8;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .painel-selecao h2 {
+            color: #315B45;
+            font-family: Georgia, serif;
+            margin: 0 0 10px;
+        }
+
+        .painel-selecao p {
+            color: #69574A;
+            line-height: 1.6;
+        }
+
+        .grade-selecao {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        .campo-quiz label {
+            display: block;
+            color: #49352C;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .campo-quiz select {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px;
+            background: #FFFFFF;
+            border: 1px solid #DCCFB8;
+            border-radius: 9px;
+            color: #49352C;
+            font-size: 15px;
+        }
+
+        .informacao-quiz {
+            background: #E6EEE5;
+            color: #315B45;
+            padding: 12px 16px;
+            border-radius: 9px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        /* BOTÕES */
+
+        .botao-quiz {
+            display: inline-block;
+            background: #315B45;
+            color: #FFFFFF;
+            border: 1px solid #315B45;
+            border-radius: 10px;
+            padding: 13px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .botao-quiz:hover {
+            filter: brightness(.92);
+        }
+
+        .botao-quiz:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .botao-secundario {
+            background: transparent;
+            color: #315B45;
+            border-color: #315B45;
+        }
+
+        .botao-terra {
+            background: #A65D3C;
+            color: #FFFFFF;
+            border-color: #A65D3C;
+        }
+
+        /* ÁREA DAS PERGUNTAS */
+
+        .painel-quiz {
+            background: #FBF7EE;
+            border: 1px solid #DCCFB8;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 5px 20px rgba(73,53,44,.06);
+        }
+
+        .cabecalho-quiz {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        #contador-jogo {
+            color: #642D32;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .placar-quiz {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .placar-acertos {
+            background: #E1EDE2;
+            color: #315B45;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .placar-erros {
+            background: #F3E1DF;
+            color: #8B3030;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* BARRA DE PROGRESSO */
+
+        .trilho-quiz {
+            width: 100%;
+            height: 12px;
+            background: #E0D5C1;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 20px 0 8px;
+        }
+
+        #barra-quiz {
+            width: 0%;
+            height: 100%;
+            background: #315B45;
+            border-radius: 30px;
+            transition: width .3s ease;
+        }
+
+        #percentual-quiz {
+            color: #69574A;
+            font-size: 13px;
+        }
+
+        /* PERGUNTAS */
+
+        #pergunta-jogo {
+            color: #49352C;
+            font-family: Georgia, serif;
+            font-size: 25px;
+            line-height: 1.5;
+            margin: 25px 0;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        /* MÍDIAS */
+
+        #midia-pergunta-jogo img,
+        #midia-pergunta-jogo video {
+            display: block;
+            width: 100%;
+            max-width: 650px;
+            max-height: 450px;
+            object-fit: contain;
+            margin: 20px auto;
+            border-radius: 12px;
+        }
+
+        /* ALTERNATIVAS */
+
+        #alternativas-jogo {
+            display: grid;
+            gap: 12px;
+        }
+
+        #alternativas-jogo .alternativa-jogo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: 100%;
+            min-height: 60px;
+            padding: 15px;
+            margin: 0;
+            border: 1px solid #DCCFB8;
+            border-radius: 12px;
+            background: #FFFFFF;
+            color: #49352C;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.5;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        #alternativas-jogo .alternativa-jogo:hover:not(:disabled) {
+            background: #EEE8DB;
+            border-color: #315B45;
+        }
+
+        .letra-alternativa {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            background: #F0E8DB;
+            color: #642D32;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .texto-alternativa {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        #alternativas-jogo .alternativa-jogo.correta {
+            background: #315B45;
+            color: #FFFFFF;
+            border-color: #315B45;
+        }
+
+        #alternativas-jogo .alternativa-jogo.incorreta {
+            background: #A52A2A;
+            color: #FFFFFF;
+            border-color: #A52A2A;
+        }
+
+        .alternativa-jogo.correta .letra-alternativa,
+        .alternativa-jogo.incorreta .letra-alternativa {
+            background: rgba(255,255,255,.2);
+            color: #FFFFFF;
+        }
+
+        #alternativas-jogo .alternativa-jogo:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+        /* RETORNO DA RESPOSTA */
+
+        #resultado-jogo {
+            font-weight: bold;
+            line-height: 1.6;
+            padding: 14px;
+            border-radius: 9px;
+            margin: 18px 0;
+        }
+
+        #resultado-jogo:empty {
+            display: none;
+        }
+
+        #resultado-jogo.acerto {
+            background: #E1EDE2;
+            color: #315B45;
+        }
+
+        #resultado-jogo.erro {
+            background: #F3E1DF;
+            color: #8B3030;
+        }
+
+        .acoes-quiz {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        /* RESULTADO FINAL DO QUIZ */
+
+        .painel-resultado {
+            background: #FBF7EE;
+            border: 1px solid #DCCFB8;
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        .trofeu-resultado {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .painel-resultado h2 {
+            color: #642D32;
+            font-family: Georgia, serif;
+            font-size: 30px;
+        }
+
+        .painel-resultado p {
+            color: #69574A;
+            line-height: 1.6;
+        }
+
+        .grade-resultado {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .cartao-resultado {
+            padding: 22px 12px;
+            border: 1px solid #DCCFB8;
+            background: #FFFFFF;
+            border-radius: 12px;
+        }
+
+        .numero-resultado {
+            display: block;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .resultado-acertos {
+            color: #315B45;
+        }
+
+        .resultado-erros {
+            color: #A52A2A;
+        }
+
+        .resultado-percentual {
+            color: #A65D3C;
+        }
+
+        .cartao-resultado small {
+            color: #69574A;
+        }
+
+        .trilho-resultado {
+            height: 15px;
+            background: #E0D5C1;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        #barra-resultado {
+            height: 100%;
+            width: 0%;
+            background: #315B45;
+            border-radius: 30px;
+            transition: width .4s;
+        }
+
+        .acoes-resultado {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        /* AVISOS */
+
+        .mensagem-quiz {
+            background: #FBF7EE;
+            border: 1px solid #DCCFB8;
+            color: #49352C;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .mensagem-quiz button {
+            margin-top: 15px;
+        }
+
+        .navegacao-quiz {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 600px) {
+
+            .container-quiz {
+                padding: 0 14px;
+            }
+
+            .grade-selecao {
+                grid-template-columns: 1fr;
+            }
+
+            .painel-selecao,
+            .painel-quiz,
+            .painel-resultado {
+                padding: 20px 16px;
+            }
+
+            #pergunta-jogo {
+                font-size: 21px;
+            }
+
+            .grade-resultado {
+                grid-template-columns: 1fr;
+            }
+
+            .acoes-quiz,
+            .acoes-resultado,
+            .navegacao-quiz {
+                flex-direction: column;
+            }
+
+            .acoes-quiz button,
+            .acoes-resultado button,
+            .acoes-resultado a,
+            .navegacao-quiz a {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
+    <!-- CABEÇALHO -->
+
     <header class="cabecalho">
-    <div class="logo">PAITER-SURUÍ</div>
-    <nav class="menu">
-        <a href="inicio.html">Início</a>
-        <a href="aprender.html">Aprender</a>
-        <a href="jogar.html" class="ativo">Jogar</a>
-        <a href="progresso.html">Meu Progresso</a>
-        <a href="caca-palavras.html">Caça-palavras</a>
-    </nav>
-</header>
+
+        <div class="logo">
+            PAITER-SURUÍ
+        </div>
+
+        <nav class="menu">
+
+            <a href="inicio.html">
+                Início
+            </a>
+
+            <a href="cultura.html">
+                Cultura
+            </a>
+
+            <a href="aprender.html">
+                Lições
+            </a>
+
+            <a href="jogar.html"
+               class="ativo"
+               aria-current="page">
+                Jogar
+            </a>
+
+            <a href="caca-palavras.html">
+                Caça-palavras
+            </a>
+
+            <a href="progresso.html">
+                Meu Progresso
+            </a>
+
+        <a href="historia.html">Nossa Hist&#243;ria</a><a href="resultado-final.html">Resultado Final</a></nav>
+
+    </header>
+
 
     <main>
+
+        <!-- BANNER PRINCIPAL -->
+
         <section class="apresentacao">
+
             <h1>Hora de Jogar!</h1>
-            <p>Teste seus conhecimentos e divirta-se aprendendo.</p>
+
+            <p>
+                Teste seus conhecimentos sobre
+                o povo Paiter-Suruí.
+            </p>
+
         </section>
 
-        <section class="area-jogo">
 
-<div id="selecao-licao-jogo" style="margin-bottom:22px;text-align:left">
-    <label for="licao-jogo">
-        <strong>Escolha uma lição para jogar:</strong>
-    </label>
+        <div class="container-quiz">
 
-    <select
-        id="licao-jogo"
-    >
-        <option value="">Todas as lições</option>
-    </select>
-</div>
 
-            <p id="contador-jogo"></p>
+            <!-- MENSAGEM DE CARREGAMENTO -->
 
-            <h2 id="pergunta-jogo">
-                Carregando pergunta...
-            </h2>
+            <section id="mensagem-carregamento"
+                     class="mensagem-quiz"
+                     aria-live="polite">
 
-<div id="midia-pergunta-jogo"></div>
+                <p id="texto-carregamento">
 
-            <div id="alternativas-jogo"></div>
+                    Carregando lições e perguntas...
 
-            <p id="resultado-jogo" aria-live="polite"></p>
+                </p>
 
-            <button id="proxima-pergunta" type="button">
-                Próxima Pergunta
-            </button>
-        </section>
+                <button id="botao-tentar"
+                        type="button"
+                        class="botao-quiz"
+                        hidden>
+
+                    Tentar novamente
+
+                </button>
+
+            </section>
+
+
+            <!-- SELEÇÃO DO QUIZ -->
+
+            <section id="painel-selecao"
+                     class="painel-selecao"
+                     hidden>
+
+                <h2>
+                    Escolha o que deseja responder
+                </h2>
+
+                <p>
+                    Selecione um tema, uma lição
+                    específica ou todas as lições.
+                </p>
+
+                <div class="grade-selecao">
+
+                    <div class="campo-quiz">
+
+                        <label for="tema-jogo">
+                            Tema
+                        </label>
+
+                        <select id="tema-jogo">
+
+                            <option value="">
+                                Todos os temas
+                            </option>
+
+                            <option value="História">
+                                História
+                            </option>
+
+                            <option value="Cultura e Tradições">
+                                Cultura e Tradições
+                            </option>
+
+                            <option value="Território">
+                                Território
+                            </option>
+
+                            <option value="Natureza e Conhecimentos Tradicionais">
+                                Natureza e Conhecimentos Tradicionais
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo-quiz">
+
+                        <label for="licao-jogo">
+                            Lição
+                        </label>
+
+                        <select id="licao-jogo">
+
+                            <option value="">
+                                Todas as lições
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div id="informacao-perguntas"
+                     class="informacao-quiz"
+                     aria-live="polite">
+
+                    0 perguntas disponíveis
+
+                </div>
+
+                <button id="botao-iniciar"
+                        type="button"
+                        class="botao-quiz"
+                        disabled>
+
+                    🎯 Iniciar Quiz
+
+                </button>
+
+            </section>
+
+
+            <!-- PERGUNTAS -->
+
+            <section id="painel-quiz"
+                     class="painel-quiz"
+                     hidden>
+
+                <div class="cabecalho-quiz">
+
+                    <p id="contador-jogo"></p>
+
+                    <div class="placar-quiz">
+
+                        <span class="placar-acertos">
+
+                            ✓ Acertos:
+                            <span id="contador-acertos">0</span>
+
+                        </span>
+
+                        <span class="placar-erros">
+
+                            ✗ Erros:
+                            <span id="contador-erros">0</span>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="trilho-quiz"
+                     id="trilho-quiz"
+                     role="progressbar"
+                     aria-label="Progresso do quiz"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0">
+
+                    <div id="barra-quiz"></div>
+
+                </div>
+
+                <span id="percentual-quiz">
+                    0% respondido
+                </span>
+
+
+                <h2 id="pergunta-jogo"></h2>
+
+
+                <div id="midia-pergunta-jogo"></div>
+
+
+                <div id="alternativas-jogo"></div>
+
+
+                <p id="resultado-jogo"
+                   aria-live="polite"></p>
+
+
+                <div class="acoes-quiz">
+
+                    <button id="botao-alterar"
+                            type="button"
+                            class="botao-quiz botao-secundario">
+
+                        ← Alterar seleção
+
+                    </button>
+
+                    <button id="proxima-pergunta"
+                            type="button"
+                            class="botao-quiz botao-terra"
+                            hidden>
+
+                        Próxima pergunta →
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESULTADO -->
+
+            <section id="painel-resultado"
+                     class="painel-resultado"
+                     hidden>
+
+                <div class="trofeu-resultado">
+                    🏆
+                </div>
+
+                <h2>Quiz concluído!</h2>
+
+                <p id="mensagem-resultado"></p>
+
+                <p id="resumo-resultado"></p>
+
+
+                <div class="grade-resultado">
+
+                    <div class="cartao-resultado">
+
+                        <span id="total-acertos"
+                              class="numero-resultado resultado-acertos">
+
+                            0
+
+                        </span>
+
+                        <small>Respostas corretas</small>
+
+                    </div>
+
+
+                    <div class="cartao-resultado">
+
+                        <span id="total-erros"
+                              class="numero-resultado resultado-erros">
+
+                            0
+
+                        </span>
+
+                        <small>Respostas incorretas</small>
+
+                    </div>
+
+
+                    <div class="cartao-resultado">
+
+                        <span id="total-percentual"
+                              class="numero-resultado resultado-percentual">
+
+                            0%
+
+                        </span>
+
+                        <small>Aproveitamento</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="trilho-resultado">
+
+                    <div id="barra-resultado"></div>
+
+                </div>
+
+                <p id="aviso-armazenamento"
+                   aria-live="polite"
+                   hidden></p>
+
+                <div class="acoes-resultado">
+
+                    <button id="botao-reiniciar"
+                            type="button"
+                            class="botao-quiz botao-secundario">
+
+                        ↻ Jogar novamente
+
+                    </button>
+
+                    <button id="botao-novo-quiz"
+                            type="button"
+                            class="botao-quiz botao-secundario">
+
+                        Escolher outra lição
+
+                    </button>
+
+                    <a href="caca-palavras.html"
+                       class="botao-quiz botao-terra">
+
+                        Continuar para o caça-palavras →
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- NAVEGAÇÃO INFERIOR -->
+
+            <div class="navegacao-quiz">
+
+                <a href="aprender.html"
+                   class="botao-quiz botao-secundario">
+
+                    ← Voltar às lições
+
+                </a>
+
+                <a href="progresso.html"
+                   class="botao-quiz botao-secundario">
+
+                    📊 Meu Progresso
+
+                </a>
+
+            </div>
+
+        </div>
+
     </main>
 
+
     <footer>
+
         <p>Projeto Educativo Paiter-Suruí</p>
+
+        <p>Conhecer, Aprender e Preservar</p>
+
     </footer>
 
-    
-<script src="js/supabase-config.js"></script>
 
-<script>
-    let perguntas = [];
+    <!-- CONFIGURAÇÃO EXISTENTE -->
 
-let todasPerguntas = [];
+    <script src="js/supabase-config.js"></script>
 
-async function carregarLicoesJogo() {
-    const seletor = document.getElementById("licao-jogo");
 
-    try {
-        const resposta = await fetch(
-            SUPABASE_URL + "/rest/v1/licoes?select=id,titulo&order=titulo.asc",
-            {
-                headers: {
-                    "apikey": SUPABASE_PUBLISHABLE_KEY
-                }
-            }
-        );
+    <script>
 
-        if (!resposta.ok) {
-            throw new Error("Erro HTTP " + resposta.status);
-        }
+        /* CHAVES DE ARMAZENAMENTO */
 
-        const licoes = await resposta.json();
+        const CHAVE_HISTORICO =
+            "progressoPaiterSurui";
 
-        seletor.innerHTML = "";
+        const CHAVE_RESULTADO_QUIZ =
+            "paiterResultadoQuiz";
 
-        const opcaoTodas = document.createElement("option");
-        opcaoTodas.value = "";
-        opcaoTodas.textContent = "Todas as lições";
-        seletor.appendChild(opcaoTodas);
 
-        licoes.forEach(function(licao) {
-            const opcao = document.createElement("option");
+        /* VARIÁVEIS DO QUIZ */
 
-            opcao.value = String(licao.id);
-            opcao.textContent = licao.titulo;
+        let licoesOnline = [];
 
-            seletor.appendChild(opcao);
-        });
+        let todasPerguntas = [];
 
-        console.log("Lições carregadas no jogo:", licoes.length);
+        let perguntas = [];
 
-    } catch (erro) {
-        console.error("Erro ao carregar lições:", erro);
-    }
-}
-
-async function carregarPerguntasJogo() {
-    try {
-        const resposta = await fetch(
-            SUPABASE_URL + "/rest/v1/perguntas_quiz?select=*&order=id.asc",
-            {
-                headers: {
-                    "apikey": SUPABASE_PUBLISHABLE_KEY
-                }
-            }
-        );
-
-        if (!resposta.ok) {
-            throw new Error(
-                "Erro HTTP " + resposta.status
-            );
-        }
-
-        const dados = await resposta.json();
-
-      todasPerguntas = dados.map(function(item) {
-            return {
-                id: item.id,
-                licao_id: item.licao_id,
-                pergunta: item.pergunta,
-                alternativas: {
-                    A: item.alternativa_a,
-                    B: item.alternativa_b,
-                    C: item.alternativa_c,
-                    D: item.alternativa_d
-                },
-                correta: item.correta,
-                imagem_url: item.imagem_url,
-                video_url: item.video_url
-            };
-        });
-
-perguntas = [...todasPerguntas];
-
-for (let i = perguntas.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [perguntas[i], perguntas[j]] =
-        [perguntas[j], perguntas[i]];
-}
-        console.log(
-            "Perguntas carregadas do Supabase:",
-            perguntas.length
-        );
-
-        indiceAtual = 0;
-        pontuacao = 0;
-
- 
-if (perguntas.length === 0) {
-    perguntaJogo.textContent = "Nenhuma pergunta cadastrada ainda.";
-    contadorJogo.textContent = "";
-} else {
-    mostrarPergunta();
-}
-
-    } catch (erro) {
-        console.error(
-            "Erro ao carregar perguntas:",
-            erro
-        );
-
-        perguntaJogo.textContent =
-            "Não foi possível carregar as perguntas.";
-    }
-}
-
+        let alternativasExibidas = [];
 
         let indiceAtual = 0;
+
         let pontuacao = 0;
+
+        let erros = 0;
+
+        let respondida = false;
+
+        let quizFinalizado = false;
+
+        let quizEmAndamento = false;
+
+        let carregando = false;
+
+        const letras = ["A", "B", "C", "D"];
+
+
+        /* ELEMENTOS */
+
+        const temaJogo =
+            document.getElementById("tema-jogo");
+
+        const licaoJogo =
+            document.getElementById("licao-jogo");
 
         const perguntaJogo =
             document.getElementById("pergunta-jogo");
@@ -198,312 +957,1294 @@ if (perguntas.length === 0) {
         const resultadoJogo =
             document.getElementById("resultado-jogo");
 
-        const botaoProxima =
-            document.getElementById("proxima-pergunta");
-
         const contadorJogo =
             document.getElementById("contador-jogo");
 
-        function mostrarPergunta() {
-            if (indiceAtual >= perguntas.length) {
+        const botaoProxima =
+            document.getElementById("proxima-pergunta");
 
-const historico = JSON.parse(
-    localStorage.getItem("progressoPaiterSurui") || "[]"
-);
+        const botaoIniciar =
+            document.getElementById("botao-iniciar");
 
-historico.push({
-    data: new Date().toLocaleString("pt-BR"),
-    acertos: pontuacao,
-    total: perguntas.length
-});
+        const areaMidia =
+            document.getElementById("midia-pergunta-jogo");
 
-localStorage.setItem(
-    "progressoPaiterSurui",
-    JSON.stringify(historico)
-);
+        const painelSelecao =
+            document.getElementById("painel-selecao");
 
-                perguntaJogo.textContent = "Jogo finalizado!";
+        const painelQuiz =
+            document.getElementById("painel-quiz");
 
-                contadorJogo.textContent = "";
+        const painelResultado =
+            document.getElementById("painel-resultado");
 
-                alternativasJogo.innerHTML = "";
-
-                resultadoJogo.textContent =
-                    "Você acertou " + pontuacao +
-                    " de " + perguntas.length + " perguntas!";
-
-                botaoProxima.style.display = "none";
-
-const botaoReiniciar = document.createElement("button");
-botaoReiniciar.type = "button";
-botaoReiniciar.textContent = "JOGAR NOVAMENTE";
-botaoReiniciar.style.marginTop = "20px";
+        const mensagemCarregamento =
+            document.getElementById("mensagem-carregamento");
 
 
-botaoReiniciar.addEventListener("click", function() {
-    for (let i = perguntas.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        /* CONSULTA AO SUPABASE */
 
-        [perguntas[i], perguntas[j]] =
-            [perguntas[j], perguntas[i]];
-    }
+        async function consultarSupabase(caminho) {
 
-    indiceAtual = 0;
-    pontuacao = 0;
+            const resposta = await fetch(
+                SUPABASE_URL + "/rest/v1/" + caminho,
+                {
+                    headers: {
+                        "apikey": SUPABASE_PUBLISHABLE_KEY
+                    }
+                }
+            );
 
-    mostrarPergunta();
-});
+            if (!resposta.ok) {
+
+                throw new Error(
+                    "Erro HTTP " + resposta.status
+                );
+
+            }
+
+            const dados = await resposta.json();
+
+            if (!Array.isArray(dados)) {
+
+                throw new Error(
+                    "Resposta inválida do Supabase."
+                );
+
+            }
+
+            return dados;
+
+        }
 
 
-alternativasJogo.appendChild(botaoReiniciar);
+        /* CARREGAR LIÇÕES */
+
+        async function carregarLicoesJogo() {
+
+            return await consultarSupabase(
+
+                "licoes?select=id,titulo,tema" +
+                "&order=titulo.asc"
+
+            );
+
+        }
+
+
+        /* CARREGAR PERGUNTAS */
+
+        async function carregarPerguntasJogo() {
+
+            const dados = await consultarSupabase(
+
+                "perguntas_quiz?select=*&order=id.asc"
+
+            );
+
+            return dados.map(function(item) {
+
+                return {
+
+                    id: item.id,
+
+                    licao_id: item.licao_id,
+
+                    pergunta: item.pergunta,
+
+                    alternativas: {
+
+                        A: item.alternativa_a,
+
+                        B: item.alternativa_b,
+
+                        C: item.alternativa_c,
+
+                        D: item.alternativa_d
+
+                    },
+
+                    correta: String(
+                        item.correta || ""
+                    ).trim().toUpperCase(),
+
+                    imagem_url: item.imagem_url,
+
+                    video_url: item.video_url
+
+                };
+
+            });
+
+        }
+
+
+        /* VALIDAR PERGUNTAS */
+
+        function perguntaValida(item) {
+
+            return (
+
+                typeof item.pergunta === "string" &&
+
+                item.pergunta.trim() !== "" &&
+
+                letras.includes(item.correta) &&
+
+                letras.every(function(letra) {
+
+                    return (
+
+                        typeof item.alternativas[letra]
+                            === "string" &&
+
+                        item.alternativas[letra].trim()
+                            !== ""
+
+                    );
+
+                })
+
+            );
+
+        }
+
+
+        /* EMBARALHAR */
+
+        function embaralhar(lista) {
+
+            const copia = [...lista];
+
+            for (
+                let i = copia.length - 1;
+                i > 0;
+                i--
+            ) {
+
+                const j = Math.floor(
+                    Math.random() * (i + 1)
+                );
+
+                [copia[i], copia[j]] =
+                    [copia[j], copia[i]];
+
+            }
+
+            return copia;
+
+        }
+
+
+        /* LIÇÕES DO TEMA */
+
+        function obterLicoesDoTema() {
+
+            const tema = temaJogo.value;
+
+            if (!tema) {
+
+                return licoesOnline;
+
+            }
+
+            return licoesOnline.filter(
+                function(licao) {
+
+                    return String(
+                        licao.tema || ""
+                    ).trim() === tema;
+
+                }
+            );
+
+        }
+
+
+        /* PREENCHER SELETOR DE LIÇÕES */
+
+        function preencherLicoes(
+            licaoPreferida = ""
+        ) {
+
+            licaoJogo.replaceChildren();
+
+            const opcaoTodas =
+                document.createElement("option");
+
+            opcaoTodas.value = "";
+
+            opcaoTodas.textContent =
+                "Todas as lições";
+
+            licaoJogo.appendChild(opcaoTodas);
+
+
+            obterLicoesDoTema().forEach(
+                function(licao) {
+
+                    const opcao =
+                        document.createElement("option");
+
+                    opcao.value =
+                        String(licao.id);
+
+                    opcao.textContent =
+                        licao.titulo || "Lição";
+
+                    licaoJogo.appendChild(opcao);
+
+                }
+            );
+
+
+            const existe = Array.from(
+                licaoJogo.options
+            ).some(function(opcao) {
+
+                return opcao.value ===
+                    String(licaoPreferida);
+
+            });
+
+            licaoJogo.value = existe
+                ? String(licaoPreferida)
+                : "";
+
+            atualizarQuantidade();
+
+        }
+
+
+        /* FILTRAR PERGUNTAS */
+
+        function obterPerguntasSelecionadas() {
+
+            const tema = temaJogo.value;
+
+            const licao = licaoJogo.value;
+
+            if (licao) {
+
+                return todasPerguntas.filter(
+                    function(item) {
+
+                        return String(item.licao_id)
+                            === licao;
+
+                    }
+                );
+
+            }
+
+            if (tema) {
+
+                const ids = new Set(
+
+                    obterLicoesDoTema().map(
+                        function(item) {
+
+                            return String(item.id);
+
+                        }
+                    )
+
+                );
+
+                return todasPerguntas.filter(
+                    function(item) {
+
+                        return ids.has(
+                            String(item.licao_id)
+                        );
+
+                    }
+                );
+
+            }
+
+            return [...todasPerguntas];
+
+        }
+
+
+        /* QUANTIDADE DISPONÍVEL */
+
+        function atualizarQuantidade() {
+
+            const quantidade =
+                obterPerguntasSelecionadas().length;
+
+            document.getElementById(
+                "informacao-perguntas"
+            ).textContent = quantidade === 0
+
+                ? "Nenhuma pergunta disponível nesta seleção."
+
+                : quantidade + (
+                    quantidade === 1
+                    ? " pergunta disponível"
+                    : " perguntas disponíveis"
+                );
+
+            botaoIniciar.disabled =
+                quantidade === 0 || carregando;
+
+        }
+
+
+        /* INICIAR CARREGAMENTO */
+
+        async function carregarDadosQuiz() {
+
+            if (carregando) return;
+
+            carregando = true;
+
+            mensagemCarregamento.hidden = false;
+
+            painelSelecao.hidden = true;
+
+            painelQuiz.hidden = true;
+
+            painelResultado.hidden = true;
+
+            document.getElementById(
+                "texto-carregamento"
+            ).textContent =
+                "Carregando lições e perguntas...";
+
+            document.getElementById(
+                "botao-tentar"
+            ).hidden = true;
+
+
+            try {
+
+                const dados = await Promise.all([
+
+                    carregarLicoesJogo(),
+
+                    carregarPerguntasJogo()
+
+                ]);
+
+                licoesOnline = dados[0];
+
+                todasPerguntas = dados[1].filter(
+                    perguntaValida
+                );
+
+                const invalidas =
+                    dados[1].length -
+                    todasPerguntas.length;
+
+                if (invalidas > 0) {
+
+                    console.warn(
+                        invalidas +
+                        " perguntas inválidas foram ignoradas."
+                    );
+
+                }
+
+                console.log(
+                    "Lições carregadas:",
+                    licoesOnline.length
+                );
+
+                console.log(
+                    "Perguntas válidas:",
+                    todasPerguntas.length
+                );
+
+
+                /* SELEÇÃO PELO LINK */
+
+                const parametros =
+                    new URLSearchParams(
+                        window.location.search
+                    );
+
+                const licaoId =
+                    parametros.get("licao") || "";
+
+                const licaoEncontrada =
+                    licoesOnline.find(
+                        function(item) {
+
+                            return String(item.id)
+                                === licaoId;
+
+                        }
+                    );
+
+                if (licaoEncontrada) {
+
+                    temaJogo.value = String(
+                        licaoEncontrada.tema || ""
+                    ).trim();
+
+                    if (temaJogo.selectedIndex === -1) {
+
+                        temaJogo.value = "";
+
+                    }
+
+                } else {
+
+                    temaJogo.value = "";
+
+                }
+
+                carregando = false;
+
+                preencherLicoes(
+                    licaoEncontrada ? licaoId : ""
+                );
+
+                mensagemCarregamento.hidden = true;
+
+                painelSelecao.hidden = false;
+
+                if (licaoId && !licaoEncontrada) {
+
+                    document.getElementById(
+                        "informacao-perguntas"
+                    ).textContent =
+                        "A lição solicitada não foi encontrada. " +
+                        "Escolha outra lição.";
+
+                }
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao carregar quiz:",
+                    erro
+                );
+
+                document.getElementById(
+                    "texto-carregamento"
+                ).textContent =
+                    "Não foi possível carregar o quiz. " +
+                    "Verifique sua conexão com a internet.";
+
+                document.getElementById(
+                    "botao-tentar"
+                ).hidden = false;
+
+            } finally {
+
+                carregando = false;
+
+            }
+
+        }
+
+
+        /* INICIAR PARTIDA */
+
+        function iniciarPartida() {
+
+            const selecionadas =
+                obterPerguntasSelecionadas();
+
+            if (selecionadas.length === 0) {
+
+                atualizarQuantidade();
 
                 return;
+
             }
+
+            perguntas = embaralhar(selecionadas);
+
+            indiceAtual = 0;
+
+            pontuacao = 0;
+
+            erros = 0;
+
+            respondida = false;
+
+            quizFinalizado = false;
+
+            quizEmAndamento = true;
+
+            painelSelecao.hidden = true;
+
+            painelResultado.hidden = true;
+
+            painelQuiz.hidden = false;
+
+            mostrarPergunta();
+
+            painelQuiz.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        }
+
+
+        /* ATUALIZAR PLACAR */
+
+        function atualizarPlacar() {
+
+            document.getElementById(
+                "contador-acertos"
+            ).textContent = pontuacao;
+
+            document.getElementById(
+                "contador-erros"
+            ).textContent = erros;
+
+            const totalRespondidas =
+                pontuacao + erros;
+
+            const percentual = perguntas.length
+
+                ? Math.round(
+                    totalRespondidas /
+                    perguntas.length * 100
+                )
+
+                : 0;
+
+            document.getElementById(
+                "barra-quiz"
+            ).style.width =
+                percentual + "%";
+
+            document.getElementById(
+                "percentual-quiz"
+            ).textContent =
+                percentual + "% respondido";
+
+            document.getElementById(
+                "trilho-quiz"
+            ).setAttribute(
+                "aria-valuenow",
+                String(percentual)
+            );
+
+        }
+
+
+        /* VALIDAR URL DE MÍDIA */
+
+        function validarUrl(endereco) {
+
+            if (!endereco) return "";
+
+            try {
+
+                const url = new URL(endereco);
+
+                if (
+                    url.protocol === "https:" ||
+                    url.protocol === "http:"
+                ) {
+
+                    return url.href;
+
+                }
+
+            } catch (erro) {
+
+                console.warn(
+                    "URL de mídia inválida:",
+                    endereco
+                );
+
+            }
+
+            return "";
+
+        }
+
+
+        /* LIMPAR MÍDIAS */
+
+        function limparMidias() {
+
+            areaMidia.querySelectorAll(
+                "video"
+            ).forEach(function(video) {
+
+                video.pause();
+
+            });
+
+            areaMidia.replaceChildren();
+
+        }
+
+
+        /* EXIBIR IMAGENS E VÍDEOS */
+
+        function mostrarMidias(pergunta) {
+
+            limparMidias();
+
+            const imagemUrl =
+                validarUrl(pergunta.imagem_url);
+
+            const videoUrl =
+                validarUrl(pergunta.video_url);
+
+            if (imagemUrl) {
+
+                const imagem =
+                    document.createElement("img");
+
+                imagem.src = imagemUrl;
+
+                imagem.alt = "Imagem da pergunta";
+
+                imagem.loading = "lazy";
+
+                adicionarMidia(imagem);
+
+            }
+
+            if (videoUrl) {
+
+                const video =
+                    document.createElement("video");
+
+                video.src = videoUrl;
+
+                video.controls = true;
+
+                video.preload = "metadata";
+
+                video.playsInline = true;
+
+                adicionarMidia(video);
+
+            }
+
+        }
+
+
+        function adicionarMidia(elemento) {
+
+            elemento.addEventListener(
+                "error",
+                function() {
+
+                    const aviso =
+                        document.createElement("p");
+
+                    aviso.textContent =
+                        "Não foi possível abrir esta mídia.";
+
+                    elemento.replaceWith(aviso);
+
+                }
+            );
+
+            areaMidia.appendChild(elemento);
+
+        }
+
+
+        /* MOSTRAR PERGUNTA */
+
+        function mostrarPergunta() {
+
+            if (indiceAtual >= perguntas.length) {
+
+                finalizarQuiz();
+
+                return;
+
+            }
+
+            respondida = false;
 
             const atual = perguntas[indiceAtual];
 
-            perguntaJogo.textContent = atual.pergunta;
-
-const areaMidia = document.getElementById("midia-pergunta-jogo");
-
-areaMidia.innerHTML = "";
-
-if (atual.imagem_url) {
-    const imagem = document.createElement("img");
-
-    imagem.src = atual.imagem_url;
-    imagem.alt = "Imagem da pergunta";
-    imagem.loading = "lazy";
-
-    imagem.style.width = "100%";
-    imagem.style.maxWidth = "500px";
-    imagem.style.maxHeight = "350px";
-    imagem.style.objectFit = "contain";
-    imagem.style.margin = "15px auto";
-    imagem.style.borderRadius = "10px";
-    imagem.style.display = "block";
-
-    areaMidia.appendChild(imagem);
-}
-
-if (atual.video_url) {
-    const video = document.createElement("video");
-
-    video.src = atual.video_url;
-    video.controls = true;
-    video.preload = "metadata";
-    video.playsInline = true;
-
-    video.style.width = "100%";
-    video.style.maxWidth = "500px";
-    video.style.maxHeight = "350px";
-    video.style.margin = "15px auto";
-    video.style.borderRadius = "10px";
-    video.style.display = "block";
-
-    areaMidia.appendChild(video);
-}
+            perguntaJogo.textContent =
+                atual.pergunta;
 
             contadorJogo.textContent =
-                "Pergunta " + (indiceAtual + 1) +
-                " de " + perguntas.length;
 
-            alternativasJogo.innerHTML = "";
+                "Pergunta " +
+
+                (indiceAtual + 1) +
+
+                " de " +
+
+                perguntas.length;
+
+            alternativasJogo.replaceChildren();
+
             resultadoJogo.textContent = "";
-            botaoProxima.style.display = "none";
 
-            
-const alternativasEmbaralhadas = ["A", "B", "C", "D"].map(function(letra) {
-    return {
-        texto: atual.alternativas[letra],
-        correta: letra === atual.correta
-    };
-});
+            resultadoJogo.className = "";
 
-for (let i = alternativasEmbaralhadas.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+            botaoProxima.hidden = true;
 
-    [alternativasEmbaralhadas[i], alternativasEmbaralhadas[j]] =
-        [alternativasEmbaralhadas[j], alternativasEmbaralhadas[i]];
-}
+            atualizarPlacar();
 
-atual.alternativasExibidas = alternativasEmbaralhadas;
+            mostrarMidias(atual);
 
-alternativasEmbaralhadas.forEach(function(alternativa, indice) {
-    const botao = document.createElement("button");
-    const letraExibida = ["A", "B", "C", "D"][indice];
 
-    botao.type = "button";
-    botao.className = "alternativa-jogo";
-    botao.textContent = letraExibida + ") " + alternativa.texto;
+            /* EMBARALHAR ALTERNATIVAS */
 
-    botao.addEventListener("click", function() {
-        verificarResposta(letraExibida);
-    });
+            alternativasExibidas = embaralhar(
 
-    alternativasJogo.appendChild(botao);
-});
+                letras.map(function(letra) {
+
+                    return {
+
+                        texto:
+                            atual.alternativas[letra],
+
+                        correta:
+                            letra === atual.correta
+
+                    };
+
+                })
+
+            );
+
+
+            /* CRIAR BOTÕES */
+
+            alternativasExibidas.forEach(
+                function(alternativa, indice) {
+
+                    const botao =
+                        document.createElement("button");
+
+                    botao.type = "button";
+
+                    botao.className =
+                        "alternativa-jogo";
+
+                    const letra =
+                        document.createElement("span");
+
+                    letra.className =
+                        "letra-alternativa";
+
+                    letra.textContent =
+                        letras[indice];
+
+                    const texto =
+                        document.createElement("span");
+
+                    texto.className =
+                        "texto-alternativa";
+
+                    texto.textContent =
+                        alternativa.texto;
+
+                    botao.appendChild(letra);
+
+                    botao.appendChild(texto);
+
+                    botao.addEventListener(
+                        "click",
+                        function() {
+
+                            verificarResposta(indice);
+
+                        }
+                    );
+
+                    alternativasJogo.appendChild(
+                        botao
+                    );
+
+                }
+            );
 
         }
 
- 
-function verificarResposta(resposta) {
-    const atual = perguntas[indiceAtual];
-    const alternativas = atual.alternativasExibidas;
 
-    const letras = ["A", "B", "C", "D"];
-    const indiceResposta = letras.indexOf(resposta);
+        /* VERIFICAR RESPOSTA */
 
-    if (!alternativas || indiceResposta === -1) {
-        console.error("Alternativas inválidas.");
-        return;
-    }
+        function verificarResposta(indiceResposta) {
 
-    const alternativaEscolhida = alternativas[indiceResposta];
+            if (
+                respondida ||
+                quizFinalizado ||
+                !quizEmAndamento
+            ) {
 
-    const botoes = alternativasJogo.querySelectorAll(
-        ".alternativa-jogo"
-    );
+                return;
 
-    botoes.forEach(function(botao, indice) {
-        botao.disabled = true;
+            }
 
-        if (alternativas[indice].correta) {
-            botao.style.backgroundColor = "#18583C";
-            botao.style.color = "#FFFFFF";
-            botao.style.borderColor = "#18583C";
-        } else if (indice === indiceResposta) {
-            botao.style.backgroundColor = "#A52A2A";
-            botao.style.color = "#FFFFFF";
-            botao.style.borderColor = "#A52A2A";
+            const alternativaEscolhida =
+                alternativasExibidas[indiceResposta];
+
+            if (!alternativaEscolhida) return;
+
+            respondida = true;
+
+            const botoes =
+                alternativasJogo.querySelectorAll(
+                    ".alternativa-jogo"
+                );
+
+            botoes.forEach(
+                function(botao, indice) {
+
+                    botao.disabled = true;
+
+                    if (
+                        alternativasExibidas[indice].correta
+                    ) {
+
+                        botao.classList.add("correta");
+
+                    } else if (
+                        indice === indiceResposta
+                    ) {
+
+                        botao.classList.add("incorreta");
+
+                    }
+
+                }
+            );
+
+
+            if (alternativaEscolhida.correta) {
+
+                pontuacao++;
+
+                resultadoJogo.textContent =
+                    "✓ Parabéns! Resposta correta!";
+
+                resultadoJogo.className = "acerto";
+
+            } else {
+
+                erros++;
+
+                const indiceCorreto =
+                    alternativasExibidas.findIndex(
+                        function(alternativa) {
+
+                            return alternativa.correta;
+
+                        }
+                    );
+
+                resultadoJogo.textContent =
+
+                    "✗ Resposta incorreta. " +
+
+                    "A alternativa correta é " +
+
+                    letras[indiceCorreto] + ".";
+
+                resultadoJogo.className = "erro";
+
+            }
+
+            atualizarPlacar();
+
+            botaoProxima.textContent =
+
+                indiceAtual === perguntas.length - 1
+
+                ? "Ver resultado →"
+
+                : "Próxima pergunta →";
+
+            botaoProxima.hidden = false;
+
         }
-    });
 
-    if (alternativaEscolhida.correta) {
-        pontuacao++;
 
-        resultadoJogo.textContent =
-            "Parabéns! Resposta correta!";
+        /* SALVAR HISTÓRICO */
 
-        resultadoJogo.style.color = "#18583C";
-    } else {
-        const indiceCorreto = alternativas.findIndex(
-            function(alternativa) {
-                return alternativa.correta;
+        function salvarResultado(resultado) {
+
+            let historicoSalvo = false;
+
+            let jornadaSalva = false;
+
+
+            /* MANTER COMPATIBILIDADE
+               COM MEU PROGRESSO */
+
+            try {
+
+                let historico;
+
+                try {
+
+                    historico = JSON.parse(
+
+                        localStorage.getItem(
+                            CHAVE_HISTORICO
+                        ) || "[]"
+
+                    );
+
+                } catch {
+
+                    historico = [];
+
+                }
+
+                if (!Array.isArray(historico)) {
+
+                    historico = [];
+
+                }
+
+                historico.push(resultado);
+
+                localStorage.setItem(
+
+                    CHAVE_HISTORICO,
+
+                    JSON.stringify(historico)
+
+                );
+
+                historicoSalvo = true;
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao salvar histórico:",
+                    erro
+                );
+
+            }
+
+
+            /* RESULTADO DA JORNADA */
+
+            try {
+
+                localStorage.setItem(
+
+                    CHAVE_RESULTADO_QUIZ,
+
+                    JSON.stringify(resultado)
+
+                );
+
+                jornadaSalva = true;
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao salvar resultado:",
+                    erro
+                );
+
+            }
+
+            return historicoSalvo && jornadaSalva;
+
+        }
+
+
+        /* FINALIZAR QUIZ */
+
+        function finalizarQuiz() {
+
+            if (
+                quizFinalizado ||
+                !quizEmAndamento ||
+                perguntas.length === 0 ||
+                pontuacao + erros !== perguntas.length
+            ) {
+
+                return;
+
+            }
+
+            quizFinalizado = true;
+
+            quizEmAndamento = false;
+
+            limparMidias();
+
+            const total = perguntas.length;
+
+            const percentual = Math.round(
+
+                pontuacao / total * 100
+
+            );
+
+            const licaoSelecionada =
+                licoesOnline.find(
+                    function(licao) {
+
+                        return String(licao.id)
+                            === licaoJogo.value;
+
+                    }
+                );
+
+
+            const resultado = {
+
+                data: new Date().toLocaleString(
+                    "pt-BR"
+                ),
+
+                dataISO: new Date().toISOString(),
+
+                acertos: pontuacao,
+
+                erros: erros,
+
+                total: total,
+
+                percentual: percentual,
+
+                tema: temaJogo.value ||
+                    "Todos os temas",
+
+                licao_id: licaoJogo.value || null,
+
+                licao: licaoSelecionada
+
+                    ? licaoSelecionada.titulo
+
+                    : "Todas as lições"
+
+            };
+
+
+            const salvo =
+                salvarResultado(resultado);
+
+
+            /* EXIBIR RESULTADO */
+
+            document.getElementById(
+                "total-acertos"
+            ).textContent = pontuacao;
+
+            document.getElementById(
+                "total-erros"
+            ).textContent = erros;
+
+            document.getElementById(
+                "total-percentual"
+            ).textContent =
+                percentual + "%";
+
+            document.getElementById(
+                "barra-resultado"
+            ).style.width =
+                percentual + "%";
+
+            document.getElementById(
+                "resumo-resultado"
+            ).textContent =
+
+                "Você acertou " +
+
+                pontuacao +
+
+                " de " +
+
+                total +
+
+                " perguntas.";
+
+
+            let mensagem;
+
+            if (percentual === 100) {
+
+                mensagem =
+                    "Excelente! Você acertou todas as perguntas!";
+
+            } else if (percentual >= 70) {
+
+                mensagem =
+                    "Parabéns! Você demonstrou bons conhecimentos.";
+
+            } else if (percentual >= 50) {
+
+                mensagem =
+                    "Muito bem! Continue estudando para aprender ainda mais.";
+
+            } else {
+
+                mensagem =
+                    "Cada tentativa é uma oportunidade de aprender. " +
+                    "Revise as lições e tente novamente!";
+
+            }
+
+            document.getElementById(
+                "mensagem-resultado"
+            ).textContent = mensagem;
+
+
+            const aviso = document.getElementById(
+                "aviso-armazenamento"
+            );
+
+            aviso.hidden = salvo;
+
+            aviso.textContent = salvo
+
+                ? ""
+
+                : "Seu resultado foi calculado, mas não foi possível " +
+                  "salvar todos os dados neste navegador.";
+
+
+            painelQuiz.hidden = true;
+
+            painelSelecao.hidden = true;
+
+            painelResultado.hidden = false;
+
+            painelResultado.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        }
+
+
+        /* VOLTAR À SELEÇÃO */
+
+        function voltarSelecao() {
+
+            if (
+                quizEmAndamento &&
+                !confirm(
+                    "Deseja abandonar esta partida? " +
+                    "As respostas atuais não serão registradas."
+                )
+            ) {
+
+                return;
+
+            }
+
+            quizEmAndamento = false;
+
+            limparMidias();
+
+            painelQuiz.hidden = true;
+
+            painelResultado.hidden = true;
+
+            painelSelecao.hidden = false;
+
+            atualizarQuantidade();
+
+            painelSelecao.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        }
+
+
+        /* EVENTOS */
+
+        temaJogo.addEventListener(
+            "change",
+            function() {
+
+                preencherLicoes();
+
             }
         );
 
-        resultadoJogo.textContent =
-            "Resposta incorreta. A correta é " +
-            letras[indiceCorreto] + ".";
-
-        resultadoJogo.style.color = "#632629";
-    }
-
-    botaoProxima.textContent =
-        indiceAtual === perguntas.length - 1
-            ? "Ver Resultado"
-            : "Próxima Pergunta";
-
-    botaoProxima.style.display = "inline-block";
-}
-
-        botaoProxima.addEventListener("click", function() {
-            indiceAtual++;
-            mostrarPergunta();
-        });
-
-document.getElementById("licao-jogo").addEventListener(
-    "change",
-    function() {
-        const licaoSelecionada = this.value;
-
-        if (licaoSelecionada === "") {
-            perguntas = [...todasPerguntas];
-        } else {
-            perguntas = todasPerguntas.filter(function(item) {
-                return String(item.licao_id) === licaoSelecionada;
-            });
-        }
-
-        for (let i = perguntas.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-
-            [perguntas[i], perguntas[j]] =
-                [perguntas[j], perguntas[i]];
-        }
-
-        indiceAtual = 0;
-        pontuacao = 0;
-
-        const areaMidia = document.getElementById(
-            "midia-pergunta-jogo"
+        licaoJogo.addEventListener(
+            "change",
+            atualizarQuantidade
         );
 
-        areaMidia.innerHTML = "";
-        alternativasJogo.innerHTML = "";
-        resultadoJogo.textContent = "";
-        botaoProxima.style.display = "none";
+        botaoIniciar.addEventListener(
+            "click",
+            iniciarPartida
+        );
 
-        if (perguntas.length === 0) {
-            perguntaJogo.textContent =
-                "Esta lição ainda não possui perguntas cadastradas.";
+        botaoProxima.addEventListener(
+            "click",
+            function() {
 
-            contadorJogo.textContent = "";
-        } else {
-            mostrarPergunta();
-        }
-    }
-);
+                if (
+                    !respondida ||
+                    quizFinalizado ||
+                    !quizEmAndamento
+                ) {
 
-async function selecionarLicaoPeloLink() {
-    const parametros = new URLSearchParams(window.location.search);
-    const licaoId = parametros.get("licao");
+                    return;
 
-    if (!licaoId) {
-        return;
-    }
+                }
 
-    const seletor = document.getElementById("licao-jogo");
+                botaoProxima.hidden = true;
 
-    // Aguarda o carregamento das lições e perguntas.
-    await Promise.all([
-        carregarLicoesJogo(),
-        carregarPerguntasJogo()
-    ]);
+                indiceAtual++;
 
-    const opcaoExiste = Array.from(seletor.options).some(
-        function(opcao) {
-            return opcao.value === licaoId;
-        }
-    );
+                mostrarPergunta();
 
-    if (opcaoExiste) {
-        seletor.value = licaoId;
-        seletor.dispatchEvent(new Event("change"));
-    }
-}
+            }
+        );
+
+        document.getElementById(
+            "botao-alterar"
+        ).addEventListener(
+            "click",
+            voltarSelecao
+        );
+
+        document.getElementById(
+            "botao-novo-quiz"
+        ).addEventListener(
+            "click",
+            voltarSelecao
+        );
+
+        document.getElementById(
+            "botao-reiniciar"
+        ).addEventListener(
+            "click",
+            iniciarPartida
+        );
+
+        document.getElementById(
+            "botao-tentar"
+        ).addEventListener(
+            "click",
+            carregarDadosQuiz
+        );
 
 
-async function iniciarQuiz() {
-    try {
-        await selecionarLicaoPeloLink();
+        /* INICIALIZAÇÃO */
 
-        const parametros = new URLSearchParams(window.location.search);
-
-        if (!parametros.get("licao")) {
-            await carregarLicoesJogo();
-            await carregarPerguntasJogo();
-        }
-    } catch (erro) {
-        console.error("Erro ao iniciar quiz:", erro);
-    }
-}
-
-iniciarQuiz();
-
+        carregarDadosQuiz();
 
     </script>
 
 </body>
+
 </html>

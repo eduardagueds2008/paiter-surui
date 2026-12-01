@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cultura | Paiter-Suruí</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .conteudo-cultural {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .introducao-cultural {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .grade-cultural {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .cartao-cultural {
+            background: #FBF7EE;
+            border: 1px solid #DCCFB8;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(73,53,44,.08);
+            transition: .2s;
+        }
+
+        .cartao-cultural:hover {
+            transform: translateY(-4px);
+        }
+
+        .cartao-cultural h3 {
+            color: #315B45;
+            font-size: 23px;
+            margin: 14px 0 10px;
+        }
+
+        .cartao-cultural p {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .icone-cultural {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: #315B45;
+            color: white;
+        }
+
+        .icone-cultural svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .cartao-cultural:nth-child(2n) .icone-cultural {
+            background: #A65D3C;
+        }
+
+        .cartao-cultural:nth-child(3n) .icone-cultural {
+            background: #642D32;
+        }
+
+        .respeito-cultural {
+            background: #F3E1D3;
+            border-left: 5px solid #B86C4A;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .respeito-cultural h3 {
+            color: #642D32;
+            margin-top: 0;
+        }
+
+        .respeito-cultural p {
+            margin-bottom: 0;
+        }
+
+        .glossario-cultural {
+            background: #FBF7EE;
+            border: 1px solid #DCCFB8;
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .glossario-cultural h2 {
+            color: #642D32;
+            margin-top: 0;
+        }
+
+        .palavra-cultural {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: white;
+            border: 1px solid #DCCFB8;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .palavra-cultural strong {
+            color: #642D32;
+            min-width: 150px;
+            font-family: Georgia, serif;
+        }
+
+        .palavra-cultural span {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .navegacao-cultural {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 35px 0;
+        }
+
+        .navegacao-cultural a {
+            background: #315B45;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: 12px;
+        }
+
+        .navegacao-cultural a.secundario {
+            background: transparent;
+            color: #315B45;
+            border: 1px solid #315B45;
+        }
+
+        .navegacao-cultural a:hover {
+            filter: brightness(.94);
+        }
+
+        .nota-cultural {
+            font-size: 14px;
+            color: #69574A;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 850px) {
+
+            .grade-cultural {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .grade-cultural {
+                grid-template-columns: 1fr;
+            }
+
+            .conteudo-cultural {
+                padding: 0 14px;
+            }
+
+            .glossario-cultural {
+                padding: 18px;
+            }
+
+            .navegacao-cultural {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+/* AJUSTE DE CENTRALIZAÇÃO */
+
+html, body {
+    width: 100%;
+    margin: 0;
+}
+
+main {
+    width: 100%;
+    max-width: none;
+}
+
+.conteudo-cultural {
+    width: 100%;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 24px;
+}
+
+.apresentacao {
+    width: 100%;
+    text-align: center;
+}
+
+.apresentacao h1,
+.apresentacao p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cartao-cultural p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+@media (max-width: 550px) {
+    .conteudo-cultural {
+        padding: 0 14px;
+    }
+}
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            PAITER-SURUÍ
+        </div>
+
+        <nav class="menu">
+
+            <a href="inicio.html">
+                Início
+            </a>
+
+            <a href="cultura.html"
+               class="ativo"
+               aria-current="page">
+                Cultura
+            </a>
+
+            <a href="aprender.html">
+                Lições
+            </a>
+
+            <a href="jogar.html">
+                Jogar
+            </a>
+
+            <a href="progresso.html">
+                Meu Progresso
+            </a>
+
+        <a href="historia.html">Nossa Hist&#243;ria</a><a href="resultado-final.html">Resultado Final</a></nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- BANNER -->
+
+        <section class="apresentacao">
+
+            <h1>Cultura Paiter-Suruí</h1>
+
+            <p>
+                Uma cultura viva, que se renova
+                a cada geração e fala com a própria voz.
+            </p>
+
+        </section>
+
+
+        <div class="conteudo-cultural">
+
+            <section class="introducao-cultural">
+
+                <h2 class="titulo-secao">
+                    O que faz parte da cultura
+                </h2>
+
+                <div class="linha-titulo"></div>
+
+                <p>
+                    Conheça seis elementos que ajudam
+                    a entender o povo Paiter-Suruí.
+                </p>
+
+            </section>
+
+
+            <!-- CARTÕES CULTURAIS -->
+
+            <section class="grade-cultural">
+
+
+                <!-- LÍNGUA -->
+
+                <article class="cartao-cultural">
+
+                    <div class="icone-cultural">
+
+                        <svg viewBox="0 0 32 32"
+                             aria-hidden="true">
+
+                            <path d="M5 7H27V21H15L9 27V21H5Z"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Língua viva</h3>
+
+                    <p>
+                        A língua Paiter, do grupo
+                        Tupi-Mondé, é usada no dia a dia.
+                        É por ela que o povo conta suas
+                        histórias e guarda seus saberes.
+                    </p>
+
+                </article>
+
+
+                <!-- CLÃS -->
+
+                <article class="cartao-cultural">
+
+                    <div class="icone-cultural">
+
+                        <svg viewBox="0 0 32 32"
+                             aria-hidden="true">
+
+                            <circle cx="16" cy="8" r="4"/>
+
+                            <circle cx="8" cy="23" r="4"/>
+
+                            <circle cx="24" cy="23" r="4"/>
+
+                            <path d="M16 12V16M16 16L9.5 19.5M16 16L22.5 19.5"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Clãs</h3>
+
+                    <p>
+                        O povo se organiza em quatro clãs:
+                        Gamep, Gamir, Makor e Kaban.
+                        A organização em clãs orienta
+                        as famílias e os casamentos.
+                    </p>
+
+                </article>
+
+
+                <!-- MAPIMAÍ -->
+
+                <article class="cartao-cultural">
+
+                    <div class="icone-cultural">
+
+                        <svg viewBox="0 0 32 32"
+                             aria-hidden="true">
+
+                            <circle cx="16" cy="16" r="5"/>
+
+                            <path d="M16 3V7M16 25V29M3 16H7M25 16H29M7 7L10 10M22 22L25 25M25 7L22 10M10 22L7 25"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Mapimaí</h3>
+
+                    <p>
+                        O Mapimaí é o ritual que celebra
+                        a criação do mundo. Ele reúne
+                        as pessoas, retoma as origens
+                        e fortalece a identidade do povo.
+                    </p>
+
+                </article>
+
+
+                <!-- NATUREZA -->
+
+                <article class="cartao-cultural">
+
+                    <div class="icone-cultural">
+
+                        <svg viewBox="0 0 32 32"
+                             aria-hidden="true">
+
+                            <path d="M6 26C6 14 14 6 26 6C26 18 18 26 6 26Z"/>
+
+                            <path d="M6 26L18 14"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Natureza</h3>
+
+                    <p>
+                        A floresta fornece alimentos,
+                        remédios e materiais. Plantas
+                        como o urucum e o jenipapo
+                        fornecem tintas naturais,
+                        utilizadas em práticas culturais.
+                    </p>
+
+                </article>
+
+
+                <!-- LAKAPOY -->
+
+                <article class="cartao-cultural">
+
+                    <div class="icone-cultural">
+
+                        <svg viewBox="0 0 32 32"
+                             aria-hidden="true">
+
+                            <path d="M3 16C8 8 24 8 29 16C24 24 8 24 3 16Z"/>
+
+                            <circle cx="16" cy="16" r="3.5"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Lakapoy</h3>
+
+                    <p>
+                        Para os Paiter-Suruí, Lakapoy
+                        é uma entidade espiritual que
+                        protege a floresta e quem vive
+                        nela. O nome também identifica
+                        o Coletivo Lakapoy, de
+                        comunicadores indígenas.
+                    </p>
+
+                </article>
+
+
+                <!-- IMAGENS PRÓPRIAS -->
+
+                <article class="cartao-cultural">
+
+                    <div class="icone-cultural">
+
+                        <svg viewBox="0 0 32 32"
+                             aria-hidden="true">
+
+                            <path d="M4 10H10L12 7H20L22 10H28V25H4Z"/>
+
+                            <circle cx="16" cy="17" r="4"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Imagens próprias</h3>
+
+                    <p>
+                        Desde os anos 1970, os próprios
+                        Paiter registram seu cotidiano
+                        em fotografias. Hoje, o povo
+                        conta sua história com o olhar
+                        e a voz de quem a vive.
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- RESPEITO CULTURAL -->
+
+            <section class="respeito-cultural">
+
+                <h3>Conversa com respeito</h3>
+
+                <p>
+                    Os grafismos, as pinturas e os
+                    rituais de cada povo possuem
+                    significados próprios, que
+                    pertencem a quem os criou.
+
+                    A utilização desses elementos
+                    deve respeitar as orientações
+                    e autorizações do próprio povo.
+                </p>
+
+            </section>
+
+
+            <!-- GLOSSÁRIO -->
+
+            <section class="glossario-cultural">
+
+                <h2>Palavras e nomes</h2>
+
+                <p>
+                    Conheça alguns termos presentes
+                    nos textos sobre o povo Paiter-Suruí.
+                    A grafia pode variar entre as fontes.
+                </p>
+
+                <div class="palavra-cultural">
+
+                    <strong>Paiter</strong>
+
+                    <span>
+                        Gente de verdade, como o povo
+                        se chama.
+                    </span>
+
+                </div>
+
+                <div class="palavra-cultural">
+
+                    <strong>Yete Xiter</strong>
+
+                    <span>
+                        Forma de agradecer na língua Paiter.
+                    </span>
+
+                </div>
+
+                <div class="palavra-cultural">
+
+                    <strong>Yara</strong>
+
+                    <span>
+                        Termo utilizado para se referir
+                        aos não indígenas.
+                    </span>
+
+                </div>
+
+                <div class="palavra-cultural">
+
+                    <strong>Paiterey Garah</strong>
+
+                    <span>
+                        Nome atribuído pelo povo à
+                        Terra Indígena Sete de Setembro.
+                    </span>
+
+                </div>
+
+                <div class="palavra-cultural">
+
+                    <strong>Lakapoy</strong>
+
+                    <span>
+                        Entidade espiritual protetora
+                        da floresta.
+                    </span>
+
+                </div>
+
+                <p class="nota-cultural">
+                    Conteúdo adaptado do material
+                    educativo do projeto, sujeito à
+                    revisão das fontes e à validação
+                    cultural.
+                </p>
+
+            </section>
+
+
+            <!-- NAVEGAÇÃO -->
+
+            <div class="navegacao-cultural">
+
+                <a href="inicio.html"
+                   class="secundario">
+
+                    Voltar ao início
+
+                </a>
+
+                <a href="aprender.html">
+
+                    Continuar para as lições →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>
+            Projeto Educativo Paiter-Suruí
+        </p>
+
+        <p>
+            Conhecer, Aprender e Preservar
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerenciar História | Jornada Paiter-Suruí</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.area{max-width:1000px;margin:30px auto;padding:20px}
+.card{background:#fffaf1;border:1px solid #dccfb8;border-radius:15px;padding:24px;margin-bottom:20px}
+.card h2{color:#315b45}
+label{display:block;font-weight:bold;margin:15px 0 8px}
+input:not([type=checkbox]),textarea{width:100%;padding:12px;border:1px solid #cbbca7;border-radius:8px;font:inherit}
+textarea{min-height:180px}
+button{background:#315b45;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;margin:5px}
+button:disabled{opacity:.6;cursor:not-allowed}
+.excluir{background:#a52e35}
+.item{background:white;border:1px solid #dccfb8;border-radius:10px;padding:18px;margin:12px 0}
+.item h3{color:#632629}
+#status{font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header class="cabecalho">
+<div class="logo">PAITER-SURUÍ</div>
+<nav class="menu">
+<a href="admin.html">Administrador</a>
+<a href="historia.html">Nossa História</a>
+<a href="inicio.html">Início</a>
+</nav>
+</header>
+
+<main id="area-administrativa" hidden>
+
+<section class="apresentacao">
+<h1>Gerenciar Nossa História</h1>
+<p>Cadastre os acontecimentos da linha do tempo.</p>
+</section>
+
+<div class="area">
+
+<section class="card">
+
+<h2 id="titulo-formulario">Novo acontecimento</h2>
+
+<form id="form">
+
+<input type="hidden" id="id">
+
+<label for="periodo">Ano ou período</label>
+<input id="periodo" required maxlength="120"
+placeholder="Ex.: Década de 1960">
+
+<label for="titulo">Título do acontecimento</label>
+<input id="titulo" required maxlength="200">
+
+<label for="descricao">Descrição histórica</label>
+<textarea id="descricao" required></textarea>
+
+<label for="imagem">URL da imagem autorizada (opcional)</label>
+<input id="imagem" type="url" placeholder="https://">
+
+<label for="ordem">Ordem na linha do tempo</label>
+<input id="ordem" type="number" min="0" max="2147483647" value="0" required>
+
+<label>
+<input type="checkbox" id="publicado">
+Publicar para os estudantes
+</label>
+
+<button type="submit" id="salvar">Salvar acontecimento</button>
+
+<button type="button" id="cancelar" hidden>
+Cancelar edição
+</button>
+
+</form>
+
+<p id="status" role="status"></p>
+
+</section>
+
+<section class="card">
+<h2>Acontecimentos cadastrados</h2>
+<div id="lista">Carregando...</div>
+</section>
+
+<a href="admin.html" class="botao">Voltar ao painel</a>
+
+</div>
+
+</main>
+
+<footer>
+<p>Jornada Paiter-Suruí</p>
+</footer>
+
+<script src="js/supabase-config.js"></script>
+<script src="js/proteger-admin.js"></script>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let eventos = [];
+let ocupado = false;
+
+function tokenAdmin(){
+
+    const sessao = JSON.parse(
+        sessionStorage.getItem("paiterAdminSessao") || "null"
+    );
+
+    if(!sessao || !sessao.access_token){
+        throw new Error("Faça login novamente.");
+    }
+
+    return sessao.access_token;
+
+}
+
+async function api(filtro="", metodo="GET", dados=null){
+
+    const resposta = await fetch(
+        SUPABASE_URL + "/rest/v1/linha_tempo" + filtro,
+        {
+            method:metodo,
+            headers:{
+                apikey:SUPABASE_PUBLISHABLE_KEY,
+                Authorization:"Bearer " + tokenAdmin(),
+                "Content-Type":"application/json",
+                Prefer:"return=representation"
+            },
+            ...(dados !== null
+                ? {body:JSON.stringify(dados)}
+                : {})
+        }
+    );
+
+    if(!resposta.ok){
+        throw new Error(
+            "Erro " + resposta.status + ": " +
+            (await resposta.text()).slice(0,200)
+        );
+    }
+
+    const texto = await resposta.text();
+
+    return texto ? JSON.parse(texto) : [];
+
+}
+
+function informar(texto,erro=false){
+
+    $("status").textContent = texto;
+    $("status").style.color = erro ? "#a52e35" : "#315b45";
+
+}
+
+function elemento(tag,texto){
+
+    const el = document.createElement(tag);
+    el.textContent = texto;
+    return el;
+
+}
+
+function botao(texto,acao,classe=""){
+
+    const b = elemento("button",texto);
+    b.type = "button";
+    b.className = classe;
+    b.onclick = acao;
+    return b;
+
+}
+
+async function carregar(){
+
+    eventos = await api(
+        "?select=*&order=ordem.asc,created_at.asc"
+    );
+
+    const lista = $("lista");
+
+    lista.replaceChildren();
+
+    if(!eventos.length){
+
+        lista.textContent = "Nenhum acontecimento cadastrado.";
+        return;
+
+    }
+
+    eventos.forEach(evento => {
+
+        const card = document.createElement("article");
+        card.className = "item";
+
+        card.append(
+            elemento("h3",evento.periodo + " | " + evento.titulo),
+            elemento("p",evento.descricao),
+            elemento("p",evento.publicado ? "PUBLICADO" : "RASCUNHO"),
+            botao("Editar",()=>editar(evento)),
+            botao(
+                evento.publicado ? "Despublicar" : "Publicar",
+                ()=>publicar(evento)
+            ),
+            botao("Excluir",()=>excluir(evento),"excluir")
+        );
+
+        lista.appendChild(card);
+
+    });
+
+}
+
+function limpar(){
+
+    $("form").reset();
+    $("id").value = "";
+    $("titulo-formulario").textContent = "Novo acontecimento";
+    $("cancelar").hidden = true;
+    $("salvar").textContent = "Salvar acontecimento";
+
+}
+
+function editar(evento){
+
+    if(ocupado)return;
+
+    $("id").value = evento.id;
+    $("periodo").value = evento.periodo;
+    $("titulo").value = evento.titulo;
+    $("descricao").value = evento.descricao;
+    $("imagem").value = evento.imagem_url || "";
+    $("ordem").value = evento.ordem;
+    $("publicado").checked = evento.publicado;
+
+    $("titulo-formulario").textContent = "Editar acontecimento";
+    $("salvar").textContent = "Salvar alterações";
+    $("cancelar").hidden = false;
+
+    $("form").scrollIntoView({behavior:"smooth"});
+
+}
+
+async function executar(acao){
+
+    if(ocupado)return;
+
+    ocupado = true;
+    $("salvar").disabled = true;
+
+    try{
+
+        await acao();
+
+        await carregar();
+
+    }catch(erro){
+
+        informar(erro.message,true);
+
+    }finally{
+
+        ocupado = false;
+        $("salvar").disabled = false;
+
+    }
+
+}
+
+$("form").addEventListener("submit",evento=>{
+
+    evento.preventDefault();
+
+    executar(async()=>{
+
+        const id = $("id").value;
+
+        const imagem = $("imagem").value.trim();
+
+        if(imagem && new URL(imagem).protocol !== "https:"){
+            throw new Error("Use uma URL HTTPS para a imagem.");
+        }
+
+        const dados = {
+            periodo:$("periodo").value.trim(),
+            titulo:$("titulo").value.trim(),
+            descricao:$("descricao").value.trim(),
+            imagem_url:imagem || null,
+            ordem:Number($("ordem").value),
+            publicado:$("publicado").checked
+        };
+
+        if(!dados.periodo || !dados.titulo || !dados.descricao){
+            throw new Error("Preencha os campos obrigatórios.");
+        }
+
+        const resultado = await api(
+            id ? "?id=eq."+encodeURIComponent(id) : "",
+            id ? "PATCH" : "POST",
+            dados
+        );
+
+        if(resultado.length !== 1){
+            throw new Error("Gravação não confirmada.");
+        }
+
+        limpar();
+
+        informar("Acontecimento salvo com sucesso!");
+
+    });
+
+});
+
+function publicar(evento){
+
+    executar(async()=>{
+
+        const resultado = await api(
+            "?id=eq."+encodeURIComponent(evento.id),
+            "PATCH",
+            {publicado:!evento.publicado}
+        );
+
+        if(resultado.length !== 1){
+            throw new Error("Alteração não confirmada.");
+        }
+
+        informar("Publicação atualizada.");
+
+    });
+
+}
+
+function excluir(evento){
+
+    if(ocupado || !confirm("Excluir este acontecimento?"))return;
+
+    executar(async()=>{
+
+        const resultado = await api(
+            "?id=eq."+encodeURIComponent(evento.id),
+            "DELETE"
+        );
+
+        if(resultado.length !== 1){
+            throw new Error("Exclusão não confirmada.");
+        }
+
+        if($("id").value === evento.id)limpar();
+
+        informar("Acontecimento excluído.");
+
+    });
+
+}
+
+$("cancelar").onclick = ()=>{
+    if(!ocupado)limpar();
+};
+
+function iniciar(){
+
+    const area = $("area-administrativa");
+
+    if(!area.hidden){
+
+        carregar().catch(erro=>informar(erro.message,true));
+
+    }else{
+
+        const observador = new MutationObserver(()=>{
+
+            if(!area.hidden){
+
+                observador.disconnect();
+
+                carregar().catch(
+                    erro=>informar(erro.message,true)
+                );
+
+            }
+
+        });
+
+        observador.observe(area,{
+            attributes:true,
+            attributeFilter:["hidden"]
+        });
+
+    }
+
+}
+
+iniciar();
+
+</script>
+
+</body>
+</html>

@@ -1,362 +1,1564 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aprender | Paiter-Suruí</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <meta name="theme-color" content="#315B45">
+
+    <title>Lições | Paiter-Suruí</title>
+
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        /* ESTRUTURA DA PÁGINA */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        main {
+            width: 100%;
+            max-width: none;
+        }
+
+        .apresentacao {
+            text-align: center;
+        }
+
+        .apresentacao h1,
+        .apresentacao p {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .area-aprendizagem {
+            width: 100%;
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* TEMAS */
+
+        .grade-temas {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .cartao-tema {
+            width: 100%;
+            background: #FBF7EE;
+            color: #49352C;
+            border: 1px solid #DCCFB8;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: left;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .cartao-tema:hover {
+            background: #EEE5D6;
+        }
+
+        .cartao-tema.ativo {
+            background: #315B45;
+            color: #FFFFFF;
+            border-color: #315B45;
+        }
+
+        .cartao-tema h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            color: inherit;
+            margin: 10px 0;
+        }
+
+        .cartao-tema p {
+            font-size: 14px;
+            color: inherit;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .icone-tema {
+            font-size: 28px;
+        }
+
+        /* PROGRESSO */
+
+        .painel-progresso-licoes {
+            background: #FBF7EE;
+            border: 1px solid #DCCFB8;
+            border-radius: 15px;
+            padding: 24px;
+            margin: 25px 0;
+        }
+
+        .cabecalho-progresso {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cabecalho-progresso h3 {
+            margin: 0;
+            color: #315B45;
+        }
+
+        #contador-progresso {
+            color: #315B45;
+            font-weight: bold;
+        }
+
+        .trilho-progresso {
+            height: 13px;
+            background: #E0D5C1;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 16px 0 10px;
+        }
+
+        #preenchimento-progresso {
+            width: 0%;
+            height: 100%;
+            background: #315B45;
+            border-radius: 30px;
+            transition: width .4s ease;
+        }
+
+        #percentual-progresso {
+            font-size: 14px;
+            color: #69574A;
+        }
+
+        /* LISTA DE LIÇÕES */
+
+        .cabecalho-licoes {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0 18px;
+        }
+
+        .cabecalho-licoes h2 {
+            color: #642D32;
+            margin: 0;
+        }
+
+        .botao-todas {
+            background: transparent;
+            color: #315B45;
+            border: 1px solid #315B45;
+            border-radius: 20px;
+            padding: 9px 16px;
+            cursor: pointer;
+        }
+
+        .botao-todas:hover {
+            background: #315B45;
+            color: white;
+        }
+
+        /* LIÇÕES EXPANSÍVEIS */
+
+        .licao-interativa {
+            background: #FBF7EE;
+            border: 1px solid #DCCFB8;
+            border-radius: 14px;
+            margin: 14px 0;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(73,53,44,.05);
+        }
+
+        .licao-interativa summary {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .licao-interativa summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .licao-interativa summary:hover {
+            background: #F1E8D9;
+        }
+
+        .numero-licao {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 50%;
+            background: #642D32;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .licao-concluida .numero-licao {
+            background: #315B45;
+        }
+
+        .identificacao-licao {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .titulo-licao {
+            display: block;
+            color: #49352C;
+            font-family: Georgia, serif;
+            font-size: 20px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .tema-licao {
+            display: block;
+            color: #69574A;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .seta-licao {
+            color: #315B45;
+            font-size: 18px;
+            transition: transform .2s;
+        }
+
+        .licao-interativa[open] .seta-licao {
+            transform: rotate(180deg);
+        }
+
+        .corpo-licao {
+            border-top: 1px solid #DCCFB8;
+            padding: 24px;
+        }
+
+        .texto-licao {
+            font-size: 16px;
+            line-height: 1.85;
+            color: #49352C;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* IMAGENS E VÍDEOS */
+
+        .midias-da-licao {
+            display: grid;
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        .midias-da-licao img,
+        .midias-da-licao video {
+            display: block;
+            width: 100%;
+            max-width: 850px;
+            max-height: 550px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin: 0 auto;
+        }
+
+        .midias-da-licao figure {
+            margin: 0;
+        }
+
+        .midias-da-licao figcaption {
+            text-align: center;
+            font-size: 13px;
+            color: #69574A;
+            margin-top: 8px;
+        }
+
+        /* AÇÕES DAS LIÇÕES */
+
+        .acoes-licao {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .botao-concluir,
+        .botao-quiz-licao {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .botao-concluir {
+            background: #315B45;
+            color: white;
+            border: 1px solid #315B45;
+        }
+
+        .botao-concluir.concluido {
+            background: transparent;
+            color: #315B45;
+        }
+
+        .botao-quiz-licao {
+            background: #A65D3C;
+            color: white;
+            border: 1px solid #A65D3C;
+        }
+
+        .botao-concluir:hover,
+        .botao-quiz-licao:hover {
+            filter: brightness(.95);
+        }
+
+        /* MENSAGENS */
+
+        .mensagem-licoes {
+            background: #FBF7EE;
+            border: 1px solid #DCCFB8;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            color: #49352C;
+        }
+
+        /* NAVEGAÇÃO FINAL */
+
+        .navegacao-licoes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 35px 0;
+        }
+
+        .navegacao-licoes a {
+            padding: 14px 24px;
+            border-radius: 10px;
+            background: #315B45;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .navegacao-licoes .secundario {
+            background: transparent;
+            border: 1px solid #315B45;
+            color: #315B45;
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 600px) {
+
+            .area-aprendizagem {
+                padding: 0 14px;
+            }
+
+            .grade-temas {
+                grid-template-columns: 1fr;
+            }
+
+            .cartao-tema {
+                padding: 18px;
+            }
+
+            .titulo-licao {
+                font-size: 17px;
+            }
+
+            .licao-interativa summary {
+                padding: 15px;
+            }
+
+            .corpo-licao {
+                padding: 18px;
+            }
+
+            .acoes-licao,
+            .navegacao-licoes {
+                flex-direction: column;
+            }
+
+            .acoes-licao a,
+            .acoes-licao button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
- 
-<header class="cabecalho">
-    <div class="logo">PAITER-SURUÍ</div>
-    <nav class="menu">
-        <a href="inicio.html">Início</a>
-        <a href="aprender.html" class="ativo">Aprender</a>
-        <a href="jogar.html">Jogar</a>
-        <a href="progresso.html">Meu Progresso</a>
-    </nav>
-</header>
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            PAITER-SURUÍ
+        </div>
+
+        <nav class="menu">
+
+            <a href="inicio.html">
+                Início
+            </a>
+
+            <a href="cultura.html">
+                Cultura
+            </a>
+
+            <a href="aprender.html"
+               class="ativo"
+               aria-current="page">
+                Lições
+            </a>
+
+            <a href="jogar.html">
+                Jogar
+            </a>
+
+            <a href="progresso.html">
+                Meu Progresso
+            </a>
+
+        <a href="historia.html">Nossa Hist&#243;ria</a><a href="resultado-final.html">Resultado Final</a></nav>
+
+    </header>
+
 
     <main>
 
-<section class="apresentacao">
-    <h1>Conhecendo a cultura Paiter-Suruí</h1>
-    <p>
-        Escolha um dos temas abaixo para iniciar
-        sua jornada de aprendizagem.
-    </p>
-</section>
+        <!-- BANNER -->
 
- 
-<section class="temas">
+        <section class="apresentacao">
 
-    <div class="tema">
-        <h3>História</h3>
-        <p>
-            Conheça conteúdos sobre a história
-            do povo Paiter-Suruí.
-        </p>
-        <button type="button" onclick="abrirMateria('História')">
-            Estudar
-        </button>
-    </div>
+            <h1>Lições Paiter-Suruí</h1>
 
-    <div class="tema">
-        <h3>Cultura e Tradições</h3>
-        <p>
-            Explore conhecimentos culturais
-            e tradições.
-        </p>
-        <button type="button" onclick="abrirMateria('Cultura e Tradições')">
-            Estudar
-        </button>
-    </div>
+            <p>
+                Aprenda antes de jogar.
+                Conheça a história, a cultura,
+                o território e os saberes
+                do povo Paiter-Suruí.
+            </p>
 
-    <div class="tema">
-        <h3>Território</h3>
-        <p>
-            Aprenda sobre a importância
-            do território.
-        </p>
-        <button type="button" onclick="abrirMateria('Território')">
-            Estudar
-        </button>
-    </div>
+        </section>
 
-    <div class="tema">
-        <h3>Natureza e Conhecimentos Tradicionais</h3>
-        <p>
-            Descubra a relação entre natureza
-            e conhecimentos tradicionais.
-        </p>
-        <button type="button" onclick="abrirMateria('Natureza e Conhecimentos Tradicionais')">
-            Estudar
-        </button>
-    </div>
 
-</section>
+        <div class="area-aprendizagem">
 
-<section class="licoes-publicadas">
-    <h2>Lições disponíveis</h2>
-    <div id="lista-licoes-aprender"></div>
-</section>
+            <h2 class="titulo-secao">
+                Escolha um tema
+            </h2>
+
+            <div class="linha-titulo"></div>
+
+
+            <!-- TEMAS -->
+
+            <section class="grade-temas">
+
+                <button type="button"
+                        class="cartao-tema"
+                        data-tema="História"
+                        aria-pressed="false"
+                        onclick="abrirMateria('História')">
+
+                    <span class="icone-tema">📜</span>
+
+                    <h3>História</h3>
+
+                    <p>
+                        Conheça a trajetória
+                        do povo Paiter-Suruí.
+                    </p>
+
+                </button>
+
+
+                <button type="button"
+                        class="cartao-tema"
+                        data-tema="Cultura e Tradições"
+                        aria-pressed="false"
+                        onclick="abrirMateria('Cultura e Tradições')">
+
+                    <span class="icone-tema">🌿</span>
+
+                    <h3>Cultura e Tradições</h3>
+
+                    <p>
+                        Explore os conhecimentos
+                        e as tradições culturais.
+                    </p>
+
+                </button>
+
+
+                <button type="button"
+                        class="cartao-tema"
+                        data-tema="Território"
+                        aria-pressed="false"
+                        onclick="abrirMateria('Território')">
+
+                    <span class="icone-tema">🗺️</span>
+
+                    <h3>Território</h3>
+
+                    <p>
+                        Aprenda sobre a localização
+                        e a importância do território.
+                    </p>
+
+                </button>
+
+
+                <button type="button"
+                        class="cartao-tema"
+                        data-tema="Natureza e Conhecimentos Tradicionais"
+                        aria-pressed="false"
+                        onclick="abrirMateria('Natureza e Conhecimentos Tradicionais')">
+
+                    <span class="icone-tema">🌳</span>
+
+                    <h3>
+                        Natureza e Conhecimentos Tradicionais
+                    </h3>
+
+                    <p>
+                        Conheça a relação entre
+                        a floresta e os saberes
+                        tradicionais.
+                    </p>
+
+                </button>
+
+            </section>
+
+
+            <!-- PROGRESSO -->
+
+            <section class="painel-progresso-licoes">
+
+                <div class="cabecalho-progresso">
+
+                    <h3>Seu progresso</h3>
+
+                    <span id="contador-progresso">
+                        0 de 0 lições
+                    </span>
+
+                </div>
+
+                <div class="trilho-progresso"
+                     id="barra-progresso-licoes"
+                     role="progressbar"
+                     aria-label="Progresso das lições"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0">
+
+                    <div id="preenchimento-progresso"></div>
+
+                </div>
+
+                <span id="percentual-progresso"
+                      aria-live="polite">
+
+                    0% concluído
+
+                </span>
+
+            </section>
+
+
+            <!-- LISTA DE LIÇÕES -->
+
+            <section id="secao-licoes">
+
+                <div class="cabecalho-licoes">
+
+                    <h2 id="titulo-lista">
+                        Lições disponíveis
+                    </h2>
+
+                    <button type="button"
+                            class="botao-todas"
+                            onclick="mostrarTodasLicoes()">
+
+                        Todas as lições
+
+                    </button>
+
+                </div>
+
+                <div id="lista-licoes-aprender">
+
+                    <div class="mensagem-licoes">
+
+                        Carregando lições...
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- NAVEGAÇÃO -->
+
+            <div class="navegacao-licoes">
+
+                <a href="cultura.html"
+                   class="secundario">
+
+                    ← Voltar à Cultura
+
+                </a>
+
+                <a href="jogar.html">
+
+                    Continuar para o Quiz →
+
+                </a>
+
+            </div>
+
+        </div>
 
     </main>
 
+
     <footer>
-        <p>Projeto Educativo Paiter-Suruí</p>
+
+        <p>
+            Projeto Educativo Paiter-Suruí
+        </p>
+
+        <p>
+            Conhecer, Aprender e Preservar
+        </p>
+
     </footer>
-<script src="js/supabase-config.js"></script>
-<script>
-async function carregarLicoes() {
 
-let licoesOnline = [];
 
-async function buscarLicoesOnline() {
-    const resposta = await fetch(
-        SUPABASE_URL + "/rest/v1/licoes?select=id,titulo,tema,conteudo&order=created_at.asc",
-        {
-            headers: {
-                "apikey": SUPABASE_PUBLISHABLE_KEY
+    <!-- CONFIGURAÇÃO DO SUPABASE -->
+
+    <script src="js/supabase-config.js"></script>
+
+    <script src="js/midias-db.js"></script>
+
+
+    <!-- FUNCIONAMENTO DAS LIÇÕES -->
+
+    <script>
+
+        const CHAVE_PROGRESSO =
+            "paiterLicoesConcluidas";
+
+        let licoesOnline = [];
+
+        let licoesConcluidas =
+            carregarProgressoLocal();
+
+        let temaSelecionado = "";
+
+        let estadoCarregamento = "carregando";
+
+
+        /* CARREGAR PROGRESSO LOCAL */
+
+        function carregarProgressoLocal() {
+
+            try {
+
+                const dados = JSON.parse(
+                    localStorage.getItem(
+                        CHAVE_PROGRESSO
+                    ) || "[]"
+                );
+
+                return Array.isArray(dados)
+                    ? dados.map(String)
+                    : [];
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao carregar progresso:",
+                    erro
+                );
+
+                return [];
+
             }
+
         }
-    );
-
-    if (!resposta.ok) {
-        throw new Error("Falha ao consultar lições: HTTP " + resposta.status);
-    }
-
-    const dados = await resposta.json();
-
-    if (!Array.isArray(dados)) {
-        throw new Error("Resposta inválida do Supabase.");
-    }
-
-    return dados;
-}
-
-    const lista = document.getElementById("lista-licoes-aprender");
-
-    if (!lista) return;
-
-   let licoes;
-
-try {
-    licoes = await buscarLicoesOnline();
-    sessionStorage.setItem(
-    "licoesOnlinePaiterSurui",
-    JSON.stringify(licoes)
-);
-    licoesOnline = licoes;
-} catch (erro) {
-    console.error("Erro ao carregar lições online:", erro);
-
-    lista.textContent =
-        "Não foi possível carregar as lições. Verifique sua conexão e atualize a página.";
-    return;
-}
-
-    lista.innerHTML = "";
-
-    if (licoes.length === 0) {
-        lista.textContent = "Nenhuma lição disponível no momento.";
-        return;
-    }
-
-    
-
-licoes.forEach(function(licao) {
-
-        const cartao = document.createElement("div");
-        cartao.className = "tema";
-
-        const titulo = document.createElement("h3");
-        titulo.textContent = licao.titulo;
-
-        const tema = document.createElement("p");
-        tema.textContent = "Tema: " + licao.tema;
-
-        const conteudo = document.createElement("p");
-        conteudo.textContent = licao.conteudo;
-
-const areaMidias = document.createElement("div");
-areaMidias.className = "midias-da-licao";
-areaMidias.style.display = "none";
-areaMidias.style.marginTop = "15px";
-        cartao.appendChild(titulo);
-        cartao.appendChild(tema);
-        cartao.appendChild(conteudo);
-
-        lista.appendChild(cartao);
-    });
-}
-
-function abrirMateria(nomeMateria) {
-    const lista = document.getElementById("lista-licoes-aprender");
-
-    if (!lista) return;
-
-const licoes = JSON.parse(
-    sessionStorage.getItem("licoesOnlinePaiterSurui") || "[]"
-);
-    const licoesDaMateria = licoes.filter(function(licao) {
-        return (licao.tema || "").trim() === nomeMateria;
-    });
-
-    lista.innerHTML = "";
-
-    const titulo = document.createElement("h2");
-    titulo.textContent = "Assuntos de " + nomeMateria;
-    lista.appendChild(titulo);
-
-const botaoVoltar = document.createElement("button");
-botaoVoltar.type = "button";
-botaoVoltar.textContent = "← Voltar às matérias";
-
-botaoVoltar.addEventListener("click", function() {
-    document.querySelector(".temas").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-});
-
-lista.appendChild(botaoVoltar);
-
-    if (licoesDaMateria.length === 0) {
-        const aviso = document.createElement("p");
-        aviso.textContent = "Nenhum assunto cadastrado nesta matéria.";
-        lista.appendChild(aviso);
-    }
-
-    licoesDaMateria.forEach(function(licao) {
-
-const areaMidias = document.createElement("div");
-areaMidias.className = "midias-da-licao";
-areaMidias.style.display = "none";
-areaMidias.style.marginTop = "15px";
-        const cartao = document.createElement("div");
-
-cartao.className = "tema pasta-assunto";
-       
-const tituloLicao = document.createElement("h3");
-tituloLicao.textContent = "📁 " + licao.titulo;
-tituloLicao.style.cursor = "pointer";
 
 
-        const conteudo = document.createElement("p");
-        conteudo.textContent = licao.conteudo;
+        /* SALVAR PROGRESSO */
 
-conteudo.style.display = "none";
+        function salvarProgresso() {
 
-let midiasCarregadas = false;
+            try {
 
-tituloLicao.addEventListener("click", async function() {
-    if (conteudo.style.display === "none") {
-        conteudo.style.display = "block";
-        areaMidias.style.display = "block";
-        tituloLicao.textContent = "📂 " + licao.titulo;
+                localStorage.setItem(
+                    CHAVE_PROGRESSO,
+                    JSON.stringify(licoesConcluidas)
+                );
 
-        if (!midiasCarregadas) {
-            midiasCarregadas = true;
-            await exibirMidiasDaLicao(licao.id, areaMidias);
+                return true;
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao salvar progresso:",
+                    erro
+                );
+
+                return false;
+
+            }
+
         }
-    } else {
-        conteudo.style.display = "none";
-        areaMidias.style.display = "none";
-        tituloLicao.textContent = "📁 " + licao.titulo;
-    }
-});
-        
-
-cartao.appendChild(tituloLicao);
-cartao.appendChild(conteudo);
-cartao.appendChild(areaMidias);
-
-const botaoJogarLicao = document.createElement("a");
-botaoJogarLicao.href =
-    "jogar.html?licao=" + encodeURIComponent(licao.id);
-
-botaoJogarLicao.textContent = "🎮 Jogar esta lição";
-
-botaoJogarLicao.style.display = "inline-block";
-botaoJogarLicao.style.marginTop = "15px";
-botaoJogarLicao.style.padding = "12px 20px";
-botaoJogarLicao.style.backgroundColor = "#632629";
-botaoJogarLicao.style.color = "#ffffff";
-botaoJogarLicao.style.borderRadius = "8px";
-botaoJogarLicao.style.textDecoration = "none";
-botaoJogarLicao.style.fontWeight = "bold";
-
-cartao.appendChild(botaoJogarLicao);
-
-lista.appendChild(cartao);
 
 
-    });
+        /* ATUALIZAR BARRA DE PROGRESSO */
 
-    lista.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
+        function atualizarProgresso() {
 
-carregarLicoes();
-</script>
+            const total = licoesOnline.length;
 
-<script src="js/midias-db.js"></script>
+            const concluidas = licoesOnline.filter(
+                function(licao) {
 
-<script>
+                    return licoesConcluidas.includes(
+                        String(licao.id)
+                    );
 
-async function buscarMidiasOnline(licaoId) {
-    const endereco = SUPABASE_URL +
-        "/rest/v1/midias_licoes?select=id,licao_id,nome,url" +
-        "&licao_id=eq." + encodeURIComponent(licaoId);
+                }
+            ).length;
 
-    const resposta = await fetch(endereco, {
-        headers: {
-            "apikey": SUPABASE_PUBLISHABLE_KEY
-        }
-    });
+            const percentual = total > 0
+                ? Math.round(concluidas / total * 100)
+                : 0;
 
-    if (!resposta.ok) {
-        throw new Error(
-            "Erro ao consultar imagens: HTTP " + resposta.status
-        );
-    }
+            document.getElementById(
+                "contador-progresso"
+            ).textContent =
+                concluidas + " de " +
+                total + " lições";
 
-    return await resposta.json();
-}
+            document.getElementById(
+                "preenchimento-progresso"
+            ).style.width = percentual + "%";
 
+            document.getElementById(
+                "percentual-progresso"
+            ).textContent =
+                percentual + "% concluído";
 
-async function exibirMidiasDaLicao(licaoId, recipiente) {
-    try {
-        const midias = await buscarMidiasOnline(licaoId);
-
-        recipiente.replaceChildren();
-
-        midias.forEach(function(midia) {
-            if (!midia.url) return;
-
-            const tipo = midia.tipo || "";
-            const video = tipo.startsWith("video/") ||
-                /\.(mp4|webm|ogg)(\?|$)/i.test(midia.url);
-
-            const elemento = document.createElement(
-                video ? "video" : "img"
+            document.getElementById(
+                "barra-progresso-licoes"
+            ).setAttribute(
+                "aria-valuenow",
+                String(percentual)
             );
 
-            elemento.src = midia.url;
-            elemento.style.maxWidth = "100%";
-            elemento.style.borderRadius = "10px";
-            elemento.style.marginTop = "12px";
+        }
 
-            if (video) {
-                elemento.controls = true;
-            } else {
-                elemento.alt = midia.nome || "Imagem da lição";
-                elemento.loading = "lazy";
+
+        /* CONSULTAR LIÇÕES NO SUPABASE */
+
+        async function buscarLicoesOnline() {
+
+            const endereco =
+                SUPABASE_URL +
+                "/rest/v1/licoes" +
+                "?select=id,titulo,tema,conteudo" +
+                "&order=created_at.asc";
+
+            const resposta = await fetch(
+                endereco,
+                {
+                    headers: {
+
+                        "apikey":
+                            SUPABASE_PUBLISHABLE_KEY
+
+                    }
+                }
+            );
+
+            if (!resposta.ok) {
+
+                throw new Error(
+                    "Erro ao consultar lições: HTTP " +
+                    resposta.status
+                );
+
             }
 
-            elemento.onerror = function() {
-                console.error("Erro ao carregar mídia:", midia.url);
-            };
+            const dados = await resposta.json();
 
-            recipiente.appendChild(elemento);
-        });
+            if (!Array.isArray(dados)) {
 
-    } catch (erro) {
-        console.error("Erro ao carregar mídias:", erro);
-        recipiente.textContent =
-            "Não foi possível carregar as mídias desta lição.";
-    }
-}
+                throw new Error(
+                    "Resposta inválida do Supabase."
+                );
 
-</script>
+            }
+
+            return dados;
+
+        }
+
+
+        /* CARREGAR LIÇÕES */
+
+        async function carregarLicoes() {
+
+            estadoCarregamento = "carregando";
+
+            mostrarMensagem(
+                "Carregando lições..."
+            );
+
+            try {
+
+                licoesOnline =
+                    await buscarLicoesOnline();
+
+                estadoCarregamento = "pronto";
+
+                try {
+
+                    sessionStorage.setItem(
+                        "licoesOnlinePaiterSurui",
+                        JSON.stringify(licoesOnline)
+                    );
+
+                } catch (erro) {
+
+                    console.warn(
+                        "Cache indisponível:",
+                        erro
+                    );
+
+                }
+
+                atualizarProgresso();
+
+                renderizarTemaSelecionado();
+
+            } catch (erro) {
+
+                estadoCarregamento = "erro";
+
+                console.error(
+                    "Erro ao carregar lições:",
+                    erro
+                );
+
+                mostrarMensagem(
+                    "Não foi possível carregar as lições. " +
+                    "Verifique sua conexão com a internet.",
+                    true
+                );
+
+            }
+
+        }
+
+
+        /* MENSAGENS DA PÁGINA */
+
+        function mostrarMensagem(
+            mensagem,
+            tentarNovamente = false
+        ) {
+
+            const lista = document.getElementById(
+                "lista-licoes-aprender"
+            );
+
+            lista.replaceChildren();
+
+            const caixa =
+                document.createElement("div");
+
+            caixa.className = "mensagem-licoes";
+
+            const texto =
+                document.createElement("p");
+
+            texto.textContent = mensagem;
+
+            caixa.appendChild(texto);
+
+            if (tentarNovamente) {
+
+                const botao =
+                    document.createElement("button");
+
+                botao.type = "button";
+
+                botao.textContent =
+                    "Tentar novamente";
+
+                botao.addEventListener(
+                    "click",
+                    carregarLicoes
+                );
+
+                caixa.appendChild(botao);
+
+            }
+
+            lista.appendChild(caixa);
+
+        }
+
+
+        /* FILTRAR POR TEMA */
+
+        function abrirMateria(nomeMateria) {
+
+            temaSelecionado = nomeMateria;
+
+            atualizarBotoesTemas();
+
+            renderizarTemaSelecionado();
+
+            document.getElementById(
+                "secao-licoes"
+            ).scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        }
+
+
+        /* ATUALIZAR TEMA SELECIONADO */
+
+        function atualizarBotoesTemas() {
+
+            document.querySelectorAll(
+                ".cartao-tema"
+            ).forEach(function(botao) {
+
+                const ativo =
+                    botao.dataset.tema ===
+                    temaSelecionado;
+
+                botao.classList.toggle(
+                    "ativo",
+                    ativo
+                );
+
+                botao.setAttribute(
+                    "aria-pressed",
+                    String(ativo)
+                );
+
+            });
+
+        }
+
+
+        /* MOSTRAR TODAS AS LIÇÕES */
+
+        function mostrarTodasLicoes() {
+
+            temaSelecionado = "";
+
+            atualizarBotoesTemas();
+
+            renderizarTemaSelecionado();
+
+        }
+
+
+        /* RENDERIZAR TEMA */
+
+        function renderizarTemaSelecionado() {
+
+            if (estadoCarregamento === "carregando") {
+
+                mostrarMensagem(
+                    "Carregando lições..."
+                );
+
+                return;
+
+            }
+
+            if (estadoCarregamento === "erro") {
+
+                mostrarMensagem(
+                    "Não foi possível carregar as lições.",
+                    true
+                );
+
+                return;
+
+            }
+
+            const titulo = document.getElementById(
+                "titulo-lista"
+            );
+
+            titulo.textContent =
+                temaSelecionado ||
+                "Lições disponíveis";
+
+            const filtradas = temaSelecionado
+
+                ? licoesOnline.filter(
+                    function(licao) {
+
+                        return (
+                            licao.tema || ""
+                        ).trim() === temaSelecionado;
+
+                    }
+                )
+
+                : licoesOnline;
+
+            renderizarLicoes(filtradas);
+
+        }
+
+
+        /* CRIAR LISTA INTERATIVA */
+
+        function renderizarLicoes(licoes) {
+
+            const lista = document.getElementById(
+                "lista-licoes-aprender"
+            );
+
+            lista.replaceChildren();
+
+            if (licoes.length === 0) {
+
+                mostrarMensagem(
+                    "Nenhuma lição disponível neste tema."
+                );
+
+                return;
+
+            }
+
+            licoes.forEach(
+                function(licao, indice) {
+
+                    const cartao =
+                        criarCartaoLicao(
+                            licao,
+                            indice
+                        );
+
+                    lista.appendChild(cartao);
+
+                }
+            );
+
+        }
+
+
+        /* CRIAR CADA LIÇÃO */
+
+        function criarCartaoLicao(licao, indice) {
+
+            const id = String(licao.id);
+
+            const cartao =
+                document.createElement("details");
+
+            cartao.className =
+                "licao-interativa";
+
+            const resumo =
+                document.createElement("summary");
+
+            const numero =
+                document.createElement("span");
+
+            numero.className =
+                "numero-licao";
+
+            const identificacao =
+                document.createElement("div");
+
+            identificacao.className =
+                "identificacao-licao";
+
+            const titulo =
+                document.createElement("span");
+
+            titulo.className =
+                "titulo-licao";
+
+            titulo.textContent =
+                licao.titulo || "Lição";
+
+            const tema =
+                document.createElement("span");
+
+            tema.className = "tema-licao";
+
+            tema.textContent =
+                licao.tema || "";
+
+            identificacao.appendChild(titulo);
+
+            identificacao.appendChild(tema);
+
+            const seta =
+                document.createElement("span");
+
+            seta.className = "seta-licao";
+
+            seta.textContent = "▼";
+
+            seta.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+            resumo.appendChild(numero);
+
+            resumo.appendChild(identificacao);
+
+            resumo.appendChild(seta);
+
+            cartao.appendChild(resumo);
+
+
+            /* CONTEÚDO */
+
+            const corpo =
+                document.createElement("div");
+
+            corpo.className = "corpo-licao";
+
+            const texto =
+                document.createElement("div");
+
+            texto.className = "texto-licao";
+
+            texto.textContent =
+                licao.conteudo ||
+                "Conteúdo ainda não cadastrado.";
+
+            corpo.appendChild(texto);
+
+
+            /* ÁREA DE MÍDIAS */
+
+            const areaMidias =
+                document.createElement("div");
+
+            areaMidias.className =
+                "midias-da-licao";
+
+            corpo.appendChild(areaMidias);
+
+
+            /* BOTÕES */
+
+            const acoes =
+                document.createElement("div");
+
+            acoes.className = "acoes-licao";
+
+            const botaoConcluir =
+                document.createElement("button");
+
+            botaoConcluir.type = "button";
+
+            botaoConcluir.className =
+                "botao-concluir";
+
+            const botaoQuiz =
+                document.createElement("a");
+
+            botaoQuiz.className =
+                "botao-quiz-licao";
+
+            botaoQuiz.href =
+                "jogar.html?licao=" +
+                encodeURIComponent(id);
+
+            botaoQuiz.textContent =
+                "🎯 Testar no Quiz";
+
+            acoes.appendChild(botaoConcluir);
+
+            acoes.appendChild(botaoQuiz);
+
+            corpo.appendChild(acoes);
+
+            cartao.appendChild(corpo);
+
+
+            /* ATUALIZAR ESTADO DA LIÇÃO */
+
+            function atualizarEstado() {
+
+                const concluida =
+                    licoesConcluidas.includes(id);
+
+                cartao.classList.toggle(
+                    "licao-concluida",
+                    concluida
+                );
+
+                numero.textContent =
+                    concluida ? "✓" : indice + 1;
+
+                botaoConcluir.classList.toggle(
+                    "concluido",
+                    concluida
+                );
+
+                botaoConcluir.textContent =
+                    concluida
+
+                    ? "✓ Concluída — desmarcar"
+
+                    : "Marcar como concluída";
+
+                botaoConcluir.setAttribute(
+                    "aria-pressed",
+                    String(concluida)
+                );
+
+            }
+
+
+            /* MARCAR OU DESMARCAR */
+
+            botaoConcluir.addEventListener(
+                "click",
+                function() {
+
+                    const anterior = [
+                        ...licoesConcluidas
+                    ];
+
+                    if (
+                        licoesConcluidas.includes(id)
+                    ) {
+
+                        licoesConcluidas =
+                            licoesConcluidas.filter(
+                                function(item) {
+
+                                    return item !== id;
+
+                                }
+                            );
+
+                    } else {
+
+                        licoesConcluidas.push(id);
+
+                    }
+
+                    if (!salvarProgresso()) {
+
+                        licoesConcluidas = anterior;
+
+                        alert(
+                            "Não foi possível salvar " +
+                            "o progresso neste navegador."
+                        );
+
+                        return;
+
+                    }
+
+                    atualizarEstado();
+
+                    atualizarProgresso();
+
+                }
+            );
+
+
+            /* CARREGAR MÍDIAS AO ABRIR */
+
+            let midiasCarregadas = false;
+
+            let carregandoMidias = false;
+
+            cartao.addEventListener(
+                "toggle",
+                async function() {
+
+                    if (
+                        cartao.open &&
+                        !midiasCarregadas &&
+                        !carregandoMidias
+                    ) {
+
+                        carregandoMidias = true;
+
+                        areaMidias.textContent =
+                            "Carregando imagens e vídeos...";
+
+                        midiasCarregadas =
+                            await exibirMidiasDaLicao(
+                                id,
+                                areaMidias
+                            );
+
+                        carregandoMidias = false;
+
+                    }
+
+                    if (!cartao.open) {
+
+                        areaMidias.querySelectorAll(
+                            "video"
+                        ).forEach(function(video) {
+
+                            video.pause();
+
+                        });
+
+                    }
+
+                }
+            );
+
+            atualizarEstado();
+
+            return cartao;
+
+        }
+
+
+        /* CONSULTAR MÍDIAS NO SUPABASE */
+
+        async function buscarMidiasOnline(licaoId) {
+
+            const endereco =
+                SUPABASE_URL +
+                "/rest/v1/midias_licoes" +
+                "?select=id,licao_id,nome,url" +
+                "&licao_id=eq." +
+                encodeURIComponent(licaoId);
+
+            const resposta = await fetch(
+                endereco,
+                {
+
+                    headers: {
+
+                        "apikey":
+                            SUPABASE_PUBLISHABLE_KEY
+
+                    }
+
+                }
+            );
+
+            if (!resposta.ok) {
+
+                throw new Error(
+                    "Erro ao consultar mídias: HTTP " +
+                    resposta.status
+                );
+
+            }
+
+            const dados = await resposta.json();
+
+            if (!Array.isArray(dados)) {
+
+                throw new Error(
+                    "Resposta inválida de mídias."
+                );
+
+            }
+
+            return dados;
+
+        }
+
+
+        /* EXIBIR IMAGENS E VÍDEOS */
+
+        async function exibirMidiasDaLicao(
+            licaoId,
+            recipiente
+        ) {
+
+            try {
+
+                const midias =
+                    await buscarMidiasOnline(licaoId);
+
+                recipiente.replaceChildren();
+
+                midias.forEach(function(midia) {
+
+                    if (!midia.url) return;
+
+                    let url;
+
+                    try {
+
+                        url = new URL(midia.url);
+
+                    } catch {
+
+                        return;
+
+                    }
+
+                    if (
+                        url.protocol !== "https:" &&
+                        url.protocol !== "http:"
+                    ) {
+
+                        return;
+
+                    }
+
+                    const video =
+                        /\.(mp4|webm|ogg|mov|m4v|ogv)$/i
+                            .test(url.pathname) ||
+
+                        /\.(mp4|webm|ogg|mov|m4v|ogv)$/i
+                            .test(midia.nome || "");
+
+                    const figura =
+                        document.createElement("figure");
+
+                    const elemento =
+                        document.createElement(
+                            video ? "video" : "img"
+                        );
+
+                    elemento.src = url.href;
+
+                    if (video) {
+
+                        elemento.controls = true;
+
+                        elemento.preload = "metadata";
+
+                        elemento.playsInline = true;
+
+                    } else {
+
+                        elemento.alt =
+                            midia.nome ||
+                            "Imagem da lição";
+
+                        elemento.loading = "lazy";
+
+                    }
+
+                    elemento.addEventListener(
+                        "error",
+                        function() {
+
+                            const aviso =
+                                document.createElement("p");
+
+                            aviso.textContent =
+                                "Não foi possível abrir esta mídia.";
+
+                            elemento.replaceWith(aviso);
+
+                        }
+                    );
+
+                    figura.appendChild(elemento);
+
+                    if (midia.nome) {
+
+                        const legenda =
+                            document.createElement(
+                                "figcaption"
+                            );
+
+                        legenda.textContent =
+                            midia.nome;
+
+                        figura.appendChild(legenda);
+
+                    }
+
+                    recipiente.appendChild(figura);
+
+                });
+
+                return true;
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao carregar mídias:",
+                    erro
+                );
+
+                recipiente.textContent =
+                    "Não foi possível carregar as mídias. " +
+                    "Feche e abra a lição para tentar novamente.";
+
+                return false;
+
+            }
+
+        }
+
+
+        /* INICIAR PÁGINA */
+
+        carregarLicoes();
+
+    </script>
 
 </body>
+
 </html>

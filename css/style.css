@@ -211,3 +211,272 @@ footer p{margin:6px 0 0;font-size:15px}
   .logo::before{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* =========================================
+   JORNADA PAITER-SURUÍ
+   ETAPA 3.3 - NOVA IDENTIDADE VISUAL
+========================================= */
+
+:root {
+    --creme: #F5EFE3;
+    --papel: #FBF7EE;
+    --verde: #315B45;
+    --verde-esc: #22402F;
+    --terra: #B86C4A;
+    --marrom: #49352C;
+    --vinho: #642D32;
+    --ouro: #F0B93A;
+    --tinta: #1E1A1F;
+    --botao: #A65D3C;
+    --borda: #DCCFB8;
+    --raio: 16px;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    background: var(--tinta);
+    border-bottom: 1px solid var(--marrom);
+    backdrop-filter: none;
+}
+
+.logo,
+.cabecalho h1 {
+    color: var(--creme);
+}
+
+.menu a {
+    color: var(--creme);
+    border-radius: 8px;
+}
+
+.menu a:hover {
+    background: var(--marrom);
+    color: #FFFFFF;
+}
+
+.menu a.ativo {
+    background: var(--verde);
+    color: #FFFFFF;
+}
+
+/* BANNER PRINCIPAL */
+
+.hero,
+.apresentacao {
+    background: linear-gradient(
+        160deg,
+        var(--vinho),
+        var(--marrom)
+    );
+}
+
+.hero h1,
+.apresentacao h1 {
+    color: #FFFFFF;
+    text-shadow: none;
+}
+
+.hero p,
+.apresentacao p {
+    color: #F5EFE3;
+}
+
+/* FAIXA DECORATIVA */
+
+.hero::after,
+.apresentacao::after,
+footer::before {
+    height: 8px;
+
+    background: linear-gradient(
+        90deg,
+        #D9432B 0% 25%,
+        #F0B93A 25% 50%,
+        #2F8F4E 50% 75%,
+        #1B3C8C 75% 100%
+    );
+}
+
+/* BOTÕES */
+
+button,
+.botao-inicio,
+.botao-admin,
+.tema a {
+    border-radius: 12px;
+    background: var(--botao);
+    box-shadow: none;
+}
+
+button:hover,
+.botao-inicio:hover,
+.botao-admin:hover,
+.tema a:hover {
+    transform: none;
+    box-shadow: none;
+    filter: brightness(0.94);
+}
+
+button:disabled {
+    cursor: default;
+    filter: none;
+    transform: none;
+}
+
+/* CARTÕES */
+
+.cartao-texto,
+.tema,
+.pilar,
+.area-jogo,
+.admin-card,
+.cartao-progresso,
+.historico-progresso {
+    border-color: var(--borda);
+}
+
+.pilares {
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+}
+
+/* QUIZ */
+
+.alternativa-jogo {
+    background: #FFFFFF;
+    color: var(--marrom);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.alternativa-jogo:hover:not(:disabled) {
+    transform: none;
+    background: #FFF4EA;
+}
+
+/* ABAS DE NAVEGAÇÃO */
+
+.abas-jornada {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px auto;
+    justify-content: center;
+}
+
+.abas-jornada button,
+.abas-jornada a {
+    margin: 0;
+    padding: 10px 16px;
+    border: 1px solid var(--marrom);
+    border-radius: 999px;
+    background: var(--papel);
+    color: var(--marrom);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.abas-jornada .ativo,
+.abas-jornada [aria-selected="true"] {
+    background: var(--verde);
+    color: #FFFFFF;
+    border-color: var(--verde);
+}
+
+/* LIÇÕES INTERATIVAS */
+
+.licao-interativa {
+    background: var(--papel);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 12px 0;
+}
+
+.licao-interativa summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--verde-esc);
+}
+
+/* QUADRO VOCÊ SABIA */
+
+.voce-sabia {
+    padding: 16px;
+    background: #FFFFFF;
+    border-left: 4px solid var(--verde);
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+/* BARRA DE PROGRESSO */
+
+.barra-progresso {
+    height: 12px;
+    background: #E0D5C1;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barra-progresso > span {
+    display: block;
+    height: 100%;
+    background: var(--verde);
+}
+
+/* RESULTADO FINAL */
+
+.resultado-jornada {
+    max-width: 760px;
+    margin: 24px auto;
+    padding: 24px;
+    background: var(--papel);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: var(--tinta);
+}
+
+/* ADAPTAÇÃO PARA CELULARES */
+
+@media (max-width: 760px) {
+
+    .pilares {
+        grid-template-columns: 1fr;
+    }
+
+    .area-jogo {
+        margin: -20px 12px 28px;
+    }
+
+    .painel-admin {
+        padding: 24px 14px;
+    }
+
+    .menu {
+        gap: 3px;
+    }
+
+    .menu a {
+        padding: 8px 10px;
+    }
+
+    .resultado-jornada {
+        margin: 20px 12px;
+    }
+
+}
+/* CENTRALIZAÇÃO DO SUBTÍTULO */
+
+.hero .sub {
+    text-align: center;
+    margin: 0 auto 18px;
+    max-width: 100%;
+}
